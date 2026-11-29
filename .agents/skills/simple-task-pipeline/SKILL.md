@@ -17,7 +17,7 @@ of unchanged work.
 
 Obtain two inputs, reusing anything already supplied:
 
-- **Document path:** where the plan and pipeline records belong.
+- **Document path:** the parent directory containing this and possibly other pipelines.
 - **Work request:** the outcome the user wants completed.
 
 Ask for missing inputs. Inspect relevant source material, local instructions, and existing
@@ -26,14 +26,23 @@ ability to proceed; batch them where possible. Resolve routine choices yourself 
 record material assumptions. Continue useful independent work while answers are pending,
 but do not guess answers needed for dependent work.
 
-Before writing, inspect the document path for an existing plan and tasks. Resume a
-matching run when requested, preserving its decisions, task IDs, and completed work.
-For new work, choose an unused plan filename if `plan.md` already belongs to another run;
-never overwrite it. Use the selected filename consistently below. Resolve the actual
-workspace, source locations, and deliverable destination separately from the document
-path, using the request and existing context. Record them in the plan; do not assume the
-planning folder is the workspace or that every pipeline needs a repository. Ask only
-when a necessary location or run identity remains ambiguous.
+For each new run, create its own subfolder under the supplied document path. Derive a
+short, filesystem-safe name from the requested work, such as `offline-support-research`.
+If that name already exists, append an unused suffix such as `-2`; never reuse or overwrite
+an existing directory for a new run, even for a similar request. Call the resulting path
+`<pipeline-directory>`. Keep this run's `plan.md` and `tasks/` inside it, not directly in the
+parent directory. Preserve sibling pipelines and any other existing parent contents.
+Report the selected pipeline directory so the user can find and resume it.
+
+For a resume request, resolve the existing run before writing: accept its exact pipeline
+directory, or identify it from the supplied parent and request context. Ask which run only
+if the match is ambiguous. Reuse its directory, plan, task IDs, and completed work without
+creating another subfolder. Resume older layouts in place rather than relocating records.
+
+Resolve the actual workspace, source locations, and deliverable destination separately
+from the records directory, using the request and existing context. Record these and the
+pipeline directory in the plan; do not assume the planning folder is the workspace or
+that every pipeline needs a repository. Ask only when a necessary location is ambiguous.
 
 The request bounds the work. Choose the smallest complete solution with quality
 appropriate to its use; adjacent improvements do not become requirements. Escalate only
@@ -44,8 +53,7 @@ routine plan or task approval.
 
 ## 1. Plan and challenge
 
-Write the selected plan file (`<document-path>/plan.md` when unused), with only enough
-detail to execute and verify:
+Write `<pipeline-directory>/plan.md` with only enough detail to execute and verify:
 
 - Requested outcome, scope boundaries, work/source/output locations, and material assumptions.
 - Approach and deliverables, each with observable acceptance criteria.
@@ -90,7 +98,7 @@ same plan and tasks, without requiring additional research or review document su
 
 ## 2. Create the tasks
 
-Create `<document-path>/tasks/`. Read and use the sibling
+Create `<pipeline-directory>/tasks/`. Read and use the sibling
 [tasknotes-toolkit](../tasknotes-toolkit/SKILL.md) skill to create and maintain tasks.
 Use its verified `tntk` launcher and current CLI, not hand-written task frontmatter or a
 parallel checkbox backlog. If the dependency is missing, locate the installed skill;
@@ -185,11 +193,12 @@ reviews are satisfied; keep blockers and unverified work explicit.
 
 Report what was planned, what was delivered, how many tasks were worked and completed,
 verification and review results, and critical limitations, blockers, or scope decisions.
-Link the plan, tasks folder, and useful deliverables. If incomplete, say so and identify
-remaining tasks; do not present partial delivery as success.
+Link the pipeline directory, plan, tasks folder, and useful deliverables. If incomplete,
+say so and identify remaining tasks; do not present partial delivery as success.
 
-On resumption, read the saved plan and this run's task notes, verify current artifacts,
-and continue unfinished work without recreating the plan or duplicating tasks. Inspect
+On resumption, resolve the existing pipeline directory as above, read its saved plan
+and task notes, verify current artifacts, and continue unfinished work without recreating
+the plan or duplicating tasks. Inspect
 claims before reclaiming abandoned work using toolkit recovery rules. If asked to stop,
 stop workers, leave accurate task notes and ownership state, and report where to resume.
 No separate pipeline state engine is needed.

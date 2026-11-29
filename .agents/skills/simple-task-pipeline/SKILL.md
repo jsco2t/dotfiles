@@ -26,6 +26,13 @@ ability to proceed; batch them where possible. Resolve routine choices yourself 
 record material assumptions. Continue useful independent work while answers are pending,
 but do not guess answers needed for dependent work.
 
+Establish which source governs acceptance before summarizing it. Read the current
+requirements and relevant comments or attachments, preserving any explicit precedence
+or revision rule. Historical designs and implementation notes do not override a current
+contract. Resolve conflicts against those sources; record a material unresolved conflict
+instead of silently choosing the easier behavior. A plan is an execution aid, not a
+replacement specification.
+
 For each new run, create its own subfolder under the supplied document path. Derive a
 short, filesystem-safe name from the requested work, such as `offline-support-research`.
 If that name already exists, append an unused suffix such as `-2`; never reuse or overwrite
@@ -51,6 +58,15 @@ and explicit authorization limits. Completion requests do not themselves authori
 publishing, deploying, or other external actions outside that scope. Do not ask for
 routine plan or task approval.
 
+**Obtain the user's explicit permission before reducing requested scope or deferring
+requested work, including required verification.** Difficulty, time pressure, an
+unavailable environment, reviewer advice, or recording a follow-up does not supply that
+permission. Explain the proposed omission or deferral, why it is needed, and what would
+remain undone, then wait for the user's decision before adopting it. Until permission
+arrives, retain the original scope and keep the affected work unfinished; continue
+independent authorized work where useful. Honor permission already granted for that
+specific scope change without asking again.
+
 ## 1. Plan and challenge
 
 Write `<pipeline-directory>/plan.md` with only enough detail to execute and verify:
@@ -59,9 +75,17 @@ Write `<pipeline-directory>/plan.md` with only enough detail to execute and veri
 - Approach and deliverables, each with observable acceptance criteria.
 - Verification appropriate to the work, and task order or dependencies where needed.
 
+For requests with multiple requirements, keep a compact coverage list in the plan linking
+each source requirement to its deliverable/task and intended verification; reuse source
+identifiers where available. Preserve material qualifiers, ordering, failure behavior,
+and explicit prohibitions. Inline criteria suffice for a small change; no separate
+traceability document is needed. Assign a verification owner for requirements that cross
+task or component boundaries, so package-local success cannot leave them unowned.
+
 **Independently review the plan before execution.** Use a fresh reviewer agent when
 delegation is available. Give it the request, settled answers, plan, and relevant source
-context. Check coverage, feasibility, unnecessary scope, and whether verification can
+context, including the authoritative requirements and their precedence, not only your
+summary. Check coverage, feasibility, unnecessary scope, and whether verification can
 demonstrate success. Use a suitable available persona if helpful; do not start another
 planning pipeline. For every internal review, require findings to identify the unmet
 requirement or concrete failure, supporting evidence, and smallest useful correction.
@@ -81,18 +105,26 @@ Reassess complexity when the plan's scope or approach materially changes.
 If delegation is unavailable, perform a separate critical pass from the original request
 and source evidence. Record that this was a self-review, not an independent agent review.
 Resolve supported findings from all applicable plan reviews and record brief results in
-the plan. Revisit changed decisions only if a material issue remains. Escalate unresolved choices, not routine
-reviewer feedback. Continue directly once the plan is sound.
+the plan. Revisit changed decisions only if a material issue remains. Escalate unresolved
+choices, not routine reviewer feedback. Continue directly once the plan is sound.
 
 For software development, make the plan **test forward**: define expected behavior and
 regression coverage before implementation. For each behavior change, add or adjust a
 meaningful test first and observe the relevant failure before fixing the code. Confirm
 that it fails for the missing behavior, not broken setup, imports, or an unrelated error.
 Record the check/command and relevant failing and passing results in the task note.
+An undefined new API or other compilation failure proves only missing scaffolding:
+once the test builds, observe an assertion fail for the required behavior before fixing
+it. Derive assertions from the source requirement, not merely the chosen implementation.
 Distinguish pre-existing failures from regressions using targeted baseline checks when
 needed; do not silently absorb unrelated repairs. Where no useful automated test applies,
 define and run the cheapest credible check and explain the limitation; do not add tests
 that mirror implementation or match wording.
+
+For software that changes concurrent workers, durable state, ownership, or recovery,
+read [stateful software verification](references/stateful-software.md) before planning
+its tests and apply it again during final verification. Use only the failure boundaries
+relevant to the requested behavior; ordinary edits do not need this analysis.
 
 For research, define the questions, source boundaries, required currency, and what
 sufficient evidence would look like before searching. Use authoritative sources where
@@ -119,7 +151,9 @@ Break the plan into the fewest coherent, independently verifiable tasks. Cover e
 planned deliverable and final integration/verification work; combine closely related
 work rather than creating a task for each tiny action. Each task explains its outcome,
 scope, acceptance criteria, and verification with enough context to resume. Link to the
-plan for shared context. Record dependencies through the toolkit's `blockedBy` field
+plan and relevant source requirements for shared context. Retain their material
+qualifiers in task acceptance; do not weaken them while dividing the work. Record
+dependencies through the toolkit's `blockedBy` field
 when needed so dependent tasks are not offered as ready.
 
 Use one project identifier for this run. Record it, the stable session/claim identifier,
@@ -150,7 +184,11 @@ Handle ordinary failures and in-scope corrections autonomously. Keep blocked tas
 unfinished, continue independent tasks where useful, and escalate only if a decision or
 scope adjustment is required. Add or revise tasks for necessary in-scope discoveries;
 update the plan if its approach materially changes and check those changes internally
-before relying on them. Optional improvements stay outside the run.
+before relying on them. If implementation or tests contradict a required behavior,
+reopen the affected work; changing the plan, tests, or documentation to describe the
+weaker behavior does not resolve the requirement. Record a necessary scope change as
+unresolved and follow the permission rule above before reducing scope or deferring
+work. Optional improvements stay outside the run.
 
 The lead agent also needs a progress check: repeated failed attempts, replanning, or
 searching without new evidence require a changed approach or independent diagnosis.
@@ -176,8 +214,12 @@ find a sound way forward.
 ## 4. Verify the whole result
 
 After delivery tasks are complete, compare actual artifacts and evidence against the
-reviewed plan and original request. Look for missing outcomes, integration failures,
-unsupported claims, and accidental scope expansion. Completed task counts alone do not
+authoritative requirements as well as the reviewed plan and original request. Reconcile
+the coverage list with actual assertions/checks and their results; a test name, green
+package suite, or worker's completion note is not evidence for a stronger claim than
+the check exercises. Distinguish implemented, verified, failed, and unverified outcomes.
+Look for missing outcomes, integration failures, unsupported claims, and accidental
+scope expansion. Completed task counts alone do not
 establish success. For non-software work, use a fresh reviewer when delegation is
 available; otherwise use a distinct critical pass and disclose that limitation. For
 software, reviewomatic supplies the independent change review below; supplement it only
@@ -194,11 +236,29 @@ delegation; use `--max-agents=0` if none remain. Generic self-review does not re
 required software review. If the skill cannot be found or run, report the blocker and do
 not claim final verification passed.
 
+On resume, reuse recorded review evidence when it covers the same requirements and
+complete current change set. Review changed or previously unreviewed scope, or material
+new evidence, rather than repeating an adequate review of unchanged work. A task note
+that merely says "review done" does not establish that coverage.
+
+Give the reviewer access to the original request and authoritative requirements, the
+actual change scope, and known verification limits. Treat implementation descriptions
+and worker conclusions as claims to check. Ask the existing review to challenge material
+acceptance gaps and cross-component invariants; do not add another generic review stage.
+
 Address valid findings within scope, recording corrective tasks or reopening affected
 ones through the toolkit. Verify fixes and review affected changes again as needed;
 avoid restarting successful checks without reason. Do not fix unrelated findings under
 this request. Close final verification only when planned acceptance criteria and required
 reviews are satisfied; keep blockers and unverified work explicit.
+
+Preserve actual gate results: a nonzero exit remains failed even when its cause is
+verified as pre-existing; a skipped test is not a pass. Report baseline failures and
+supported exceptions separately. Required checks that cannot run, including live
+integration checks, remain unverified work rather than silently becoming follow-ups.
+Obtain the user's permission before deferring them, even when the deferral is disclosed.
+Keep the affected verification task open when a required acceptance criterion remains
+unmet; completion language and task status must agree with the evidence.
 
 ## 5. Report and resume
 

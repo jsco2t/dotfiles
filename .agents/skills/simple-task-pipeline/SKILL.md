@@ -1,216 +1,195 @@
 ---
 name: simple-task-pipeline
-description: >-
-  Plan, obtain human approval, and execute substantial work through a persistent task pipeline
-  for code, docs, knowledge bases, tutorials, research, or project work. Use to start, resume,
-  halt, or inspect a pipeline entirely in the main agent's context, without subagents.
+description: Plan and complete scoped work through a lightweight pipeline with a concise plan, TaskNotes tasks, independent review, and final verification. Use for research, analysis, writing, software, or mixed workflows, including resuming an existing run; not for planning-only requests.
 ---
 
-# Simple Task Pipeline
+# Simple task pipeline
 
-Perform the entire workflow in the **main agent's context**: scope, research, planning,
-tests, implementation, review, fixes, and delivery. **Never launch or resume subagents or
-delegate work.** Apply other skills' relevant instructions and review lenses yourself;
-if they require delegation, perform the equivalent work directly.
+Turn the user's request into a reviewed plan, a small set of tasks, and verified results.
+Choose stages that fit the outcome: research may gather evidence, compare findings, and
+synthesize an answer; writing may outline, draft, and verify; software may test, implement,
+and integrate. Combine or omit stages as appropriate. Apply software requirements to
+software tasks within mixed workflows, without imposing them on unrelated stages. No
+phase approvals, orchestration scripts, mandatory document suites, or repeated reviews
+of unchanged work.
 
-This skill works across agent hosts, including OpenCode. It requires a shell and Python 3;
-Git supports repository inspection. Optional issue surveys need the corresponding CLI.
-Use whatever file, shell, and question tools the host provides. If there is no question
-tool, ask directly and wait for required decisions. No host-specific agent API, session
-identifier, scheduler, or Codex facility is needed.
+## Inputs and boundaries
 
-Use the helper bundled with this actual skill directory, whether installed or in a repo:
+Obtain two inputs, reusing anything already supplied:
 
-```bash
-python3 "<actual-skill-dir>/scripts/tp.py" -w "<workflow-dir>" <command>
-```
+- **Document path:** where the plan and pipeline records belong.
+- **Work request:** the outcome the user wants completed.
 
-`tp` below abbreviates that invocation; resolve the script path from this `SKILL.md` and
-spell out the absolute path in shell calls. Read [references/helper.md](references/helper.md)
-for command syntax, result files, recovery, and correction paths. `tp --help` and command
-`--help` describe the installed CLI. `init`, `schema`, `roster`, and `check-docs` can run
-without `-w`. Run `tp next` after transitions and finish the complete approved work.
+Ask for missing inputs. Inspect relevant source material, local instructions, and existing
+edits before planning. Ask only clarifying questions that affect correctness, scope, or
+ability to proceed; batch them where possible. Resolve routine choices yourself and
+record material assumptions. Continue useful independent work while answers are pending,
+but do not guess answers needed for dependent work.
 
-## Invocation
+Before writing, inspect the document path for an existing plan and tasks. Resume a
+matching run when requested, preserving its decisions, task IDs, and completed work.
+For new work, choose an unused plan filename if `plan.md` already belongs to another run;
+never overwrite it. Use the selected filename consistently below. Resolve the actual
+workspace, source locations, and deliverable destination separately from the document
+path, using the request and existing context. Record them in the plan; do not assume the
+planning folder is the workspace or that every pipeline needs a repository. Ask only
+when a necessary location or run identity remains ambiguous.
 
-The host may expose this skill using `/`, `$`, `@`, or another invocation syntax. Interpret
-the arguments after `simple-task-pipeline` as follows; quote paths containing spaces:
+The request bounds the work. Choose the smallest complete solution with quality
+appropriate to its use; adjacent improvements do not become requirements. Escalate only
+when unsure how to proceed or when scope must change, while honoring host permissions
+and explicit authorization limits. Completion requests do not themselves authorize
+publishing, deploying, or other external actions outside that scope. Do not ask for
+routine plan or task approval.
 
-| Arguments | Action |
-| --- | --- |
-| `<planning-location> <request>` | Create a new workflow beneath the supplied location. |
-| `resume <workflow-dir>` | Recover saved progress and continue unfinished work. |
-| `halt` or `hault` | Preserve and halt the active workflow. |
-| `status <workflow-dir>` | Report saved status without advancing work, then stop. |
+## 1. Plan and challenge
 
-Ask for a missing planning location, request, or workflow directory. For halt, use the
-active workflow; ask which one only if the target is unknown or ambiguous. A new workflow
-uses `tp init`; resuming **never** calls `init`, repeats completed stages, or replaces a draft.
-A mid-run “status?” asks for a progress update: report `tp digest`, then continue working.
+Write the selected plan file (`<document-path>/plan.md` when unused), with only enough
+detail to execute and verify:
 
-## Persistent contract and estimates
+- Requested outcome, scope boundaries, work/source/output locations, and material assumptions.
+- Approach and deliverables, each with observable acceptance criteria.
+- Verification appropriate to the work, and task order or dependencies where needed.
 
-Keep the workflow folder at the supplied planning location, independent of the workspaces
-where deliverables live. It stores the verbatim request, scope, plan, decisions, research,
-briefs, results, snapshots, check logs, review findings, and halt records. These saved
-artifacts, rather than conversation memory or an agent session id, allow recovery.
+**Independently review the plan before execution.** Use a fresh reviewer agent when
+delegation is available. Give it the request, settled answers, plan, and relevant source
+context. Check coverage, feasibility, unnecessary scope, and whether verification can
+demonstrate success. Use a suitable available persona if helpful; do not start another
+planning pipeline. For every internal review, require findings to identify the unmet
+requirement or concrete failure, supporting evidence, and smallest useful correction.
+Keep optional suggestions separate; they do not become tasks without an in-scope need.
 
-Only the helper writes `.tp/`, `decisions.md`, and `noticed.md`. Write scope, plan,
-step results, and deliverables as directed. Do not edit internal state to bypass a refusal.
-The helper reads version-1 state with an `in_flight` object, including older workflows.
-Incompatible formats, including `co-task-pipeline` state, must remain untouched; explain
-the mismatch and ask about migration instead of reinitializing or switching helpers.
+If delegation is unavailable, perform a separate critical pass from the original request
+and source evidence. Record that this was a self-review, not an independent agent review.
+Resolve supported findings and record a brief review result in the plan. Revisit changed
+decisions only if a material issue remains. Escalate unresolved choices, not routine
+reviewer feedback. Continue directly once the plan is sound.
 
-Scope confirmation and concrete plan approval are human decisions. Record the actual
-words in `--answer` or `--feedback`; never infer approval from silence or from a resume
-instruction. Reuse answers already given. Explain the needed decision and link the rendered
-contract. Pending required decisions prevent dependent work.
+For software development, make the plan **test forward**: define expected behavior and
+regression coverage before implementation. For each behavior change, add or adjust a
+meaningful test first and observe the relevant failure before fixing the code. Confirm
+that it fails for the missing behavior, not broken setup, imports, or an unrelated error.
+Record the check/command and relevant failing and passing results in the task note.
+Distinguish pre-existing failures from regressions using targeted baseline checks when
+needed; do not silently absorb unrelated repairs. Where no useful automated test applies,
+define and run the cheapest credible check and explain the limitation; do not add tests
+that mirror implementation or match wording.
 
-Provide **estimated minutes for each major stage and the total pipeline**, first at scope
-and updated when the plan makes the work clearer. Use `estimates` in scope/plan with the
-stage keys `scope`, `research`, `planning`, `execution`, `review`, and `closeout`. Task
-`estimate_min` and research `--minutes` are estimates too. The helper derives execution
-and review estimates from the concrete plan. Include tests in the execution estimate and
-final checks in closeout. The helper preserves unknown stages in older workflows as
-“not estimated”; fill them when useful without restarting or reopening approved scope
-solely for missing timing metadata.
+For research, define the questions, source boundaries, required currency, and what
+sufficient evidence would look like before searching. Use authoritative sources where
+available, retain source references for substantive claims, and distinguish evidence,
+inference, conflicting findings, and unknowns. Stop when the agreed questions and coverage
+are addressed or the bounded search yields a documented evidence gap; do not broaden the
+inquiry indefinitely. An inconclusive finding can be valid if its limits are explicit,
+but do not claim a resolved question without supporting evidence.
 
-**Estimates never constrain the work.** No time boxes, maximum task durations, planning
-deadlines, or required early submission. Continue until criteria are satisfied or a real
-blocker needs a decision. Split work for coherent scope, dependencies, or manageable context,
-never to fit an arbitrary duration. Legacy `budget_minutes`, `--budget`, and `budget extend`
-are compatibility spellings for advisory estimates. Any older brief that calls timing a
-hard box or says to stop when time runs out is superseded by this rule. Recorded minutes
-are elapsed step time, subject to idle/stall corrections, not measured model billing.
+For analysis or data work, check inputs, methods, calculations, and reproducibility as
+appropriate. For writing or documentation, check factual support, audience, completeness,
+and usability. Define equally concrete checks for other outputs. Use these within the
+same plan and tasks, without requiring additional research or review document suites.
 
-## Scope, research, and planning
+## 2. Create the tasks
 
-1. Preserve the complete request verbatim in a file. Run `tp init <planning-location>
-   --title <title> --request-file <file>`, and use the printed workflow directory thereafter.
-   Inspect applicable repository instructions, relevant sources, and existing edits.
-2. Survey only what helps establish scope: `tp survey <repo> --name <workspace>`, optionally
-   `tp survey-issue jira:KEY-123` or `gh:owner/repo#123`. A clear request may need no research.
-3. Draft `scope.json` from `tp schema scope`: deliverables, destinations, read/write workspaces,
-   constraints, non-goals, estimates, conventions, and review method. Select work roles using
-   `tp roster suggest --kinds <kinds>`. Catalog labels in `participants` and `agent` fields name
-   **roles you perform**, never separate workers. Retain appropriate author, tests, research,
-   and review roles. Choose `review: none|final|per-task|both`; code always needs review before
-   acceptance even when there is no separate review step. Run `tp scope check`, present/link
-   `scope.md`, obtain confirmation, then `tp scope confirm --answer <response>`.
-4. Research what is needed for an accurate plan, sequentially. Add an item with `tp research
-   add R1 --agent <research-role> --purpose map|requirements|investigate --questions-file <file>
-   --done-when <criterion> --minutes <estimate>`. Each has at most three questions of at most
-   40 words. Map/requirements items establish planning facts rather than author deliverables;
-   use investigate to trace a named behavior. There is no duration cap. Dispatch one item,
-   read its brief, investigate, write its result JSON, fact-check the evidence, then `tp record R1`.
-   Decide every reported follow-up: pursue with another item using `--from R1.F1`, or dismiss
-   it with a reason. Reuse saved results rather than surveying or researching them again.
-5. Write `plan.json` using `tp schema plan`: coherent tasks, actual dependencies, deliverable
-   coverage, objective acceptance criteria, precise relative write paths, sources, estimates,
-   and named checks. Route each kind of work to the role built for it, even though you
-   perform every role yourself: code, comments included, is code work; a document task never
-   edits source files; a transport (liaison) role only moves content — it drafts nothing, and
-   what it posts comes verbatim from a reviewed draft the plan names in its sources. Text for
-   Jira or GitHub is authored as a draft file first and posted by a separate step after
-   review; integration runs after review. List shared instruction files in plan `conventions`
-   as `wf:<file>` or `<workspace>:<file>`; they freeze with the plan and reach every brief.
-   `research:R1` cites a recorded research result. Paths must stay inside
-   write workspaces; avoid whole-workspace catch-alls and generated trees. Sequential tasks
-   may share files; add dependencies when one task actually requires another's output.
-   `docs` is a built-in task check; `docs-all` is a built-in final check. Define repository
-   commands in `checks`; there is no implicit `code` check.
-6. Code is test-forward: set `test_cmd`, `tests_paths`, and `test_mode: red|pin`. Red proves
-   missing behavior before production changes; pin characterizes existing behavior first.
-   Tests-only deliverables use pin. Research and planning specify work without implementing it.
-   With final review, split large task sets into `review_batches` for manageable review context;
-   every task belongs to one batch. Perform all review lenses yourself, sequentially.
-7. Run `tp plan check`, repair validation errors in the existing draft, and `tp plan submit`.
-   Present a concise outline, stage and total estimates, review method, and open decisions
-   with a link to `plan.md`. Obtain approval, then `tp approve --answer <response>`, or record
-   requested revisions using `tp revise --feedback <response>`. Never discard existing research,
-   answers, or accepted work because a draft needs correction.
+Create `<document-path>/tasks/`. Read and use the sibling
+[tasknotes-toolkit](../tasknotes-toolkit/SKILL.md) skill to create and maintain tasks.
+Use its verified `tntk` launcher and current CLI, not hand-written task frontmatter or a
+parallel checkbox backlog. If the dependency is missing, locate the installed skill;
+if unavailable, explain the blocker instead of silently substituting a workflow.
 
-## Execute and verify
+Break the plan into the fewest coherent, independently verifiable tasks. Cover every
+planned deliverable and final integration/verification work; combine closely related
+work rather than creating a task for each tiny action. Each task explains its outcome,
+scope, acceptance criteria, and verification with enough context to resume. Link to the
+plan for shared context. Record dependencies through the toolkit's `blockedBy` field
+when needed so dependent tasks are not offered as ready.
 
-Loop on `tp next`, completing each local step before starting another:
+Use one project identifier for this run. Record it, the stable session/claim identifier,
+and created task IDs in the plan. In an existing folder, preserve existing records and
+operate only on this run's tasks.
 
-- **Dispatch/fix/review:** `tp dispatch <id>` writes one brief and marks it in flight. Read it
-  and perform the step yourself. The helper refuses a second active step. For code, tests-only
-  comes first: observe the intended red or pinned green, write and record that result, then
-  implement in the separate implementation step. A broken fixture or missing tool is not a
-  meaningful red result. Preserve pinned tests; a defective strategy needs a recorded decision.
-- **In flight:** inspect the existing brief, partial result, and workspace edits. Continue the
-  current step; do not dispatch it again. There is no background worker to wait for.
-- **Record:** write the JSON at the brief's exact result path, inspect the source/diff and check
-  output, then `tp record <id>` without `--agent-id`. Existing fleet-era ids are bookkeeping;
-  never fabricate them or reconnect an agent session. Malformed results need correction, not
-  redispatch. The helper checks paths, tests, and configured checks.
-- **Check:** fact-check the printed sample or `tp sample <id>`, review code and tests, then
-  `tp accept <id> --note <evidence>` or `tp reject <id> --reason <finding>`. Rejections route
-  into fix rounds. Time alone cannot reject or complete work.
-- **Triage:** inspect `tp show <review-id> --part blocking`, verify findings against source,
-  then `tp triage <review-id> --accept-all` or dismiss/assign specific findings. Fixes go to
-  owning tasks, followed by verification of the fixes: assign test-file findings to the task
-  that owns the tests, and let a behaviour bug's fix round start with a failing test. A done
-  session's dropped or wrongly dismissed findings: `tp resolve --review <review-id> --action
-  reopen --findings F1,F2`. Reviews do not edit deliverables.
-- **Human decision:** preserve partial work and ask the specific unresolved question. Use
-  `tp exception --summary <question>` for a workflow blocker, adding `--task <id>` for a task
-  blocker. Record the response with the appropriate `tp resolve` action and `--by human`; a
-  question that scope, plan, or saved decisions already settle, answer yourself with
-  `--by manager`. Consult saved scope, plan, and decisions first; do not repeat settled
-  questions. Use `tp revise --scope` when
-  confirmed scope changes, and present the changed contract for approval.
-- **Mechanical correction:** `tp widen` grows a task's write set and `tp amend` records allowed
-  plan corrections; see the helper reference. These cannot silently change deliverables or
-  acceptance criteria. Respect filesystem and service permissions independently of plan gates.
-- **Unrelated discovery:** `tp note <finding-and-consequence>`. If a criterion depends on it,
-  resolve that dependency now rather than claiming completion with required work deferred.
-- **Progress:** share concise findings and `tp digest` after meaningful completed work. Keep
-  working until a required human decision, explicit halt, or verified completion.
+Keep the footprint to the plan, task notes, and actual deliverables or necessary evidence.
+The plan holds scope and shared decisions; TaskNotes holds task status and progress.
+Do not maintain duplicate status tables, logs, dashboards, or generated summaries.
 
-If known environment breakage affects final checks, `tp baseline` records it before work
-starts. Inspect failures: a baseline is evidence of pre-existing breakage, not permission
-to hide a regression. Use `record --credit`, `record --dead-minutes`, or `tp clock` when
-correcting elapsed-time reports; none changes acceptance gates.
+## 3. Work the tasks
 
-## Closeout and delivery
+Use `/tasknotes-toolkit` throughout execution. On hosts without slash commands, read
+that skill and follow its workflow with available tools; no agent product is required.
 
-After all tasks, perform the approved review method on the combined changes, including
-untracked files and pre-existing edits. Identify this honestly as self-review. Check
-correctness, test quality, and documentation claims. Route blocking findings through triage,
-fixes, verification, and acceptance before completion.
+Select ready tasks for this run. Read the complete task, claim it with `start`, and use
+the same owner for subsequent mutations. Work in dependency order, record meaningful
+progress and blockers with `note`, and `complete` only after verifying acceptance criteria,
+with concise evidence. Follow toolkit revision and ownership rules. Claim only work being
+started, not the entire backlog.
 
-When `tp next` says closeout, `tp closeout` lists noticed items; plain notes about an agent's
-own work are classified for you, and the rest classify several at a time using
-`--items 1,3-5 --class deferred|followup|observation --note <issue-and-consequence>`. Render the
-batched decision with `tp closeout --ask`, ask the human, and record it with `tp closeout
---decide --answer <response>`. Required criteria cannot be deferred without an approved
-contract change. If no noticed items require a decision, follow the helper directly to final.
+For software, follow the planned test-first sequence, implement the scoped change, and
+run relevant repository checks. For other work, verify acceptance criteria using suitable
+sources, calculations, artifact inspection, or other evidence. An unverified deliverable
+is unfinished.
 
-Run `tp final` for final checks and `report.md`. Report delivered work, verification,
-self-review, and approved deferrals with a link to that report. Commit, push, deployment,
-and external writes need authorization for those actions.
+Handle ordinary failures and in-scope corrections autonomously. Keep blocked tasks
+unfinished, continue independent tasks where useful, and escalate only if a decision or
+scope adjustment is required. Add or revise tasks for necessary in-scope discoveries;
+update the plan if its approach materially changes and check those changes internally
+before relying on them. Optional improvements stay outside the run.
 
-## Halt, resume, and status
+The lead agent also needs a progress check: repeated failed attempts, replanning, or
+searching without new evidence require a changed approach or independent diagnosis.
+Record what failed and what the next approach will resolve. Do not repeat the same
+attempt indefinitely; if no sound path remains, record the blocker and escalate.
 
-- **Halt/hault:** stop starting work, interrupt active shell commands where supported, and
-  preserve partial files. Run `tp halt --reason <human-words>`. It writes `halt.json` immediately,
-  including unfinished steps and their artifact paths. No step needs to finish or pretend
-  success before halt. Report the saved workflow location and stop.
-- **Resume:** run `tp status`, then **always** `tp resume --answer <resume-instruction>`, whether
-  the prior session halted cleanly or vanished. `--json` supplies structured recovery context.
-  Read the saved request, scope, plan/draft, decisions, completed research, pending questions,
-  current briefs and results; inspect workspace edits. Use the returned checkpoints to continue
-  in-flight research, tests, implementation, fixes, or review **without redispatching** or
-  deleting existing results. A result already on disk may only need validation and recording.
-  If planning stopped with a draft, repair/validate that draft and submit it. If approval is
-  pending, ask for it; resume supplies no approval. Preserve accepted tasks and review rounds.
-  Run `tp next` and finish remaining work. If a task truly cannot continue safely, `tp lost`
-  records the loss for a deliberate retry; ordinary context loss does not require this.
-- **Status:** run only `tp status` or `tp status --json`, report phase, progress, pending decisions,
-  checkpoints, and drift, then stop. It does not write state or advance the workflow.
+### Optional delegation and watchdog
 
-Never initialize over a saved workflow, manually reconstruct `.tp/`, or restart from scope
-because the conversation was lost. If artifacts are missing or incompatible, report the
-specific evidence and resolve that issue while preserving everything that remains.
+Use up to **three subagents at a time**, including nested reviewer agents. Delegate only
+when it saves effort or provides independent judgment; prefer one writer for shared files.
+Give workers bounded tasks, acceptance criteria, permitted files, and instructions to
+report progress or blockers. Keep ownership unambiguous; the assigned task owner uses
+the toolkit to record status.
+
+Check worker progress at reasonable bounded intervals using host status/messages or
+artifact evidence; silent waiting is not supervision. If a worker shows no progress over
+two checks or repeats the same failed approach, inspect once for a slow but progressing
+operation. Stop stuck workers, inspect partial work and claims, then retry with a narrower
+brief or do the work yourself. Do not loop identical retries. Preserve useful work and
+follow toolkit recovery rules before transferring ownership. Escalate if you still cannot
+find a sound way forward.
+
+## 4. Verify the whole result
+
+After delivery tasks are complete, compare actual artifacts and evidence against the
+reviewed plan and original request. Look for missing outcomes, integration failures,
+unsupported claims, and accidental scope expansion. Completed task counts alone do not
+establish success. For non-software work, use a fresh reviewer when delegation is
+available; otherwise use a distinct critical pass and disclose that limitation. For
+software, reviewomatic supplies the independent change review below; supplement it only
+with acceptance/integration checks it does not cover, rather than another generic review.
+
+**If any tasks involved software development, including within a mixed pipeline,
+invoke `/reviewomatic` with
+`mode:local` as its first parameter**, followed by an explicit scope covering this run's
+changes. Read the sibling [reviewomatic](../reviewomatic/SKILL.md) and follow its local-mode
+routing; without slash commands, supply those same inputs to its documented workflow.
+Include tracked and newly created files and distinguish pre-existing user edits. Pass a
+`--max-agents` limit within the remaining three-subagent budget, including downstream
+delegation; use `--max-agents=0` if none remain. Generic self-review does not replace this
+required software review. If the skill cannot be found or run, report the blocker and do
+not claim final verification passed.
+
+Address valid findings within scope, recording corrective tasks or reopening affected
+ones through the toolkit. Verify fixes and review affected changes again as needed;
+avoid restarting successful checks without reason. Do not fix unrelated findings under
+this request. Close final verification only when planned acceptance criteria and required
+reviews are satisfied; keep blockers and unverified work explicit.
+
+## 5. Report and resume
+
+Report what was planned, what was delivered, how many tasks were worked and completed,
+verification and review results, and critical limitations, blockers, or scope decisions.
+Link the plan, tasks folder, and useful deliverables. If incomplete, say so and identify
+remaining tasks; do not present partial delivery as success.
+
+On resumption, read the saved plan and this run's task notes, verify current artifacts,
+and continue unfinished work without recreating the plan or duplicating tasks. Inspect
+claims before reclaiming abandoned work using toolkit recovery rules. If asked to stop,
+stop workers, leave accurate task notes and ownership state, and report where to resume.
+No separate pipeline state engine is needed.

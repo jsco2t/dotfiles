@@ -67,10 +67,21 @@ planning pipeline. For every internal review, require findings to identify the u
 requirement or concrete failure, supporting evidence, and smallest useful correction.
 Keep optional suggestions separate; they do not become tasks without an in-scope need.
 
+For software development, including software stages of mixed workflows, judge the
+change's complexity and record a brief rationale in the plan. If complexity is **moderate
+or higher**, also use [arch-plan-reviewer](../arch-plan-reviewer/SKILL.md) on the plan
+before execution, **in addition to** the independent plan review above. Base the judgment
+on component interactions, design decisions, and change risk rather than file count alone.
+Provide the plan path and relevant source paths, and follow that skill's review workflow.
+Pass `--max-agents` within the remaining three-subagent budget, including nested reviewers;
+use `--max-agents=0` when delegation is unavailable or no slots remain. If the skill cannot
+be located or run, report the blocker rather than silently skipping the required review.
+Reassess complexity when the plan's scope or approach materially changes.
+
 If delegation is unavailable, perform a separate critical pass from the original request
 and source evidence. Record that this was a self-review, not an independent agent review.
-Resolve supported findings and record a brief review result in the plan. Revisit changed
-decisions only if a material issue remains. Escalate unresolved choices, not routine
+Resolve supported findings from all applicable plan reviews and record brief results in
+the plan. Revisit changed decisions only if a material issue remains. Escalate unresolved choices, not routine
 reviewer feedback. Continue directly once the plan is sound.
 
 For software development, make the plan **test forward**: define expected behavior and

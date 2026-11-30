@@ -1,6 +1,6 @@
 ---
 name: simple-task-pipeline
-description: Plan and complete scoped work through a lightweight pipeline with a concise plan, TaskNotes tasks, independent review, and final verification. Use for research, analysis, writing, software, or mixed workflows, including resuming an existing run; not for planning-only requests.
+description: Plan and complete scoped work through a lightweight pipeline with a concise plan, TaskNotes tasks, independent review, and final verification. An optional approval=manual input gates the plan on the user's approval before execution; the default, approval=auto, needs no human plan approval. Use for research, analysis, writing, software, or mixed workflows, including resuming an existing run; not for planning-only requests.
 ---
 
 # Simple task pipeline
@@ -10,21 +10,36 @@ Choose stages that fit the outcome: research may gather evidence, compare findin
 synthesize an answer; writing may outline, draft, and verify; software may test, implement,
 and integrate. Combine or omit stages as appropriate. Apply software requirements to
 software tasks within mixed workflows, without imposing them on unrelated stages. No
-phase approvals, orchestration scripts, mandatory document suites, or repeated reviews
-of unchanged work.
+phase approvals other than the optional plan-approval gate, no orchestration scripts,
+mandatory document suites, or repeated reviews of unchanged work.
 
 ## Inputs and boundaries
 
-Obtain two inputs, reusing anything already supplied:
+Obtain two required inputs and one optional input, reusing anything already supplied:
 
+- **Approval mode (optional):** `auto` or `manual`; the default is `auto`. It is usually
+  given first, as `approval=auto` or `approval=manual`.
 - **Document path:** the parent directory containing this and possibly other pipelines.
 - **Work request:** the outcome the user wants completed.
 
-Ask for missing inputs. Inspect relevant source material, local instructions, and existing
-edits before planning. Ask only clarifying questions that affect correctness, scope, or
-ability to proceed; batch them where possible. Resolve routine choices yourself and
-record material assumptions. Continue useful independent work while answers are pending,
-but do not guess answers needed for dependent work.
+The approval mode decides whether the plan needs the user's approval before execution.
+With `auto`, independent review replaces human approval and execution continues once the
+plan is sound. With `manual`, the user must approve `plan.md` before any task is created
+or any delivery work starts; see the plan approval gate in section 1.
+
+Read the mode only from an explicit `approval` token in the invocation. Accept
+`approval=<value>`, `approval:<value>`, `--approval=<value>`, or the two words
+`approval <value>`, ignoring case, and remove the token before reading the document path
+and work request. Do not treat a bare word such as "manual" as the mode: "manual testing
+research" is a work request. Without a token, use `auto`. If the token has any value other
+than `auto` or `manual`, ask the user which mode they want; do not fall back to `auto`.
+
+Ask for missing required inputs. Inspect relevant source material, local instructions,
+and existing edits before planning. Ask only clarifying questions that affect correctness,
+scope, or ability to proceed; batch them where possible. Resolve routine choices yourself
+and record material assumptions. Continue useful independent work while answers are
+pending, but do not guess answers needed for dependent work. In `manual` mode, that
+independent work is limited to research and planning until the plan is approved.
 
 Establish which source governs acceptance before summarizing it. Read the current
 requirements and relevant comments or attachments, preserving any explicit precedence
@@ -45,6 +60,9 @@ For a resume request, resolve the existing run before writing: accept its exact 
 directory, or identify it from the supplied parent and request context. Ask which run only
 if the match is ambiguous. Reuse its directory, plan, task IDs, and completed work without
 creating another subfolder. Resume older layouts in place rather than relocating records.
+An explicit approval mode supplied with the resume request overrides the mode recorded in
+the plan; otherwise use the recorded mode, or `auto` if the plan records none. Record a
+changed mode in the plan.
 
 Resolve the actual workspace, source locations, and deliverable destination separately
 from the records directory, using the request and existing context. Record these and the
@@ -55,8 +73,8 @@ The request bounds the work. Choose the smallest complete solution with quality
 appropriate to its use; adjacent improvements do not become requirements. Escalate only
 when unsure how to proceed or when scope must change, while honoring host permissions
 and explicit authorization limits. Completion requests do not themselves authorize
-publishing, deploying, or other external actions outside that scope. Do not ask for
-routine plan or task approval.
+publishing, deploying, or other external actions outside that scope. Apart from the
+`manual` plan-approval gate, do not ask for routine plan or task approval.
 
 **Obtain the user's explicit permission before reducing requested scope or deferring
 requested work, including required verification.** Difficulty, time pressure, an
@@ -74,6 +92,8 @@ Write `<pipeline-directory>/plan.md` with only enough detail to execute and veri
 - Requested outcome, scope boundaries, work/source/output locations, and material assumptions.
 - Approach and deliverables, each with observable acceptance criteria.
 - Verification appropriate to the work, and task order or dependencies where needed.
+- An `Approval:` line giving the mode (`auto` or `manual`) and, for `manual`, its status
+  (`pending`, or `approved <date>`).
 
 For requests with multiple requirements, keep a compact coverage list in the plan linking
 each source requirement to its deliverable/task and intended verification; reuse source
@@ -106,7 +126,8 @@ If delegation is unavailable, perform a separate critical pass from the original
 and source evidence. Record that this was a self-review, not an independent agent review.
 Resolve supported findings from all applicable plan reviews and record brief results in
 the plan. Revisit changed decisions only if a material issue remains. Escalate unresolved
-choices, not routine reviewer feedback. Continue directly once the plan is sound.
+choices, not routine reviewer feedback. Once the plan is sound, continue directly to task
+creation in `auto` mode; in `manual` mode, go to the plan approval gate below first.
 
 For software development, make the plan **test forward**: define expected behavior and
 regression coverage before implementation. For each behavior change, add or adjust a
@@ -138,6 +159,31 @@ For analysis or data work, check inputs, methods, calculations, and reproducibil
 appropriate. For writing or documentation, check factual support, audience, completeness,
 and usability. Define equally concrete checks for other outputs. Use these within the
 same plan and tasks, without requiring additional research or review document suites.
+
+### Plan approval gate
+
+Skip this section in `auto` mode.
+
+In `manual` mode, ask for approval only after every applicable plan review has finished
+and its results are recorded in the plan. Set the plan's approval status to `pending`, then
+ask the user, using the host's question or confirmation mechanism if it has one, or a
+plain message otherwise. Make the request understandable on its own: give the full path
+of `plan.md` and a summary of three to five lines covering the outcome, deliverables, main
+decisions or assumptions, and verification. Ask the user to approve the plan, request
+changes, or stop. Wait for the reply; silence or a timeout is not approval.
+
+On a change request, revise the plan. If the change is material (scope, deliverables,
+approach, or verification), review the changed parts again as above; otherwise skip
+another review. Then ask again. Do not create tasks, claim work, or change deliverables
+until the user approves. On approval, record `Approval: manual — approved <date>` in the
+plan and continue to section 2. If the user says to stop, or the host gives no way to reach
+the user, leave the plan unapproved and report the pipeline directory and that the plan
+awaits approval; a later resume returns to this gate.
+
+After approval, ask again only if the plan's scope, deliverables, or approach changes
+materially during execution. Routine task additions or corrections inside the approved
+scope do not need another approval. The scope-reduction permission rule above applies in
+both modes.
 
 ## 2. Create the tasks
 
@@ -184,7 +230,8 @@ Handle ordinary failures and in-scope corrections autonomously. Keep blocked tas
 unfinished, continue independent tasks where useful, and escalate only if a decision or
 scope adjustment is required. Add or revise tasks for necessary in-scope discoveries;
 update the plan if its approach materially changes and check those changes internally
-before relying on them. If implementation or tests contradict a required behavior,
+before relying on them (in `manual` mode, see the re-approval rule in the plan approval
+gate). If implementation or tests contradict a required behavior,
 reopen the affected work; changing the plan, tests, or documentation to describe the
 weaker behavior does not resolve the requirement. Record a necessary scope change as
 unresolved and follow the permission rule above before reducing scope or deferring
@@ -262,14 +309,16 @@ unmet; completion language and task status must agree with the evidence.
 
 ## 5. Report and resume
 
-Report what was planned, what was delivered, how many tasks were worked and completed,
+Report what was planned, the approval mode and outcome (`auto`, or `manual` and when it
+was approved), what was delivered, how many tasks were worked and completed,
 verification and review results, and critical limitations, blockers, or scope decisions.
 Link the pipeline directory, plan, tasks folder, and useful deliverables. If incomplete,
 say so and identify remaining tasks; do not present partial delivery as success.
 
 On resumption, resolve the existing pipeline directory as above, read its saved plan
 and task notes, verify current artifacts, and continue unfinished work without recreating
-the plan or duplicating tasks. Inspect
+the plan or duplicating tasks. If the effective mode is `manual` and the plan is not yet
+approved, return to the plan approval gate before creating or working tasks. Inspect
 claims before reclaiming abandoned work using toolkit recovery rules. If asked to stop,
 stop workers, leave accurate task notes and ownership state, and report where to resume.
 No separate pipeline state engine is needed.

@@ -1,0 +1,54 @@
+
+// ==================================================
+// Zellij security and privacy hardening
+// Target version: 0.46.1
+// ==================================================
+
+
+// NETWORK SECURITY
+// ==================================================
+
+web_server false
+
+web_sharing "disabled"
+
+web_server_ip "127.0.0.1"
+
+dangerously_allow_web_serving_without_a_certificate false
+
+enforce_https_for_localhost true
+
+
+// CLIPBOARD SECURITY
+// ==================================================
+
+//dangerously_enable_paste_buffer_read false
+
+//copy_on_select false
+
+
+// DATA PERSISTENCE
+// ==================================================
+
+//session_serialization false
+
+//serialize_pane_viewport false
+
+// Preserve normal session discovery functionality.
+disable_session_metadata false
+
+// DESKTOP INTEGRATION
+// ==================================================
+
+show_setup_screen false
+
+//terminal {
+//    allow_remote_clipboard_read false
+//}
+
+// USER INTERFACE
+// ==================================================
+
+show_startup_tips false
+
+show_release_notes false

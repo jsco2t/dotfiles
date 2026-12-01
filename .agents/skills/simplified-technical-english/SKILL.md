@@ -19,9 +19,11 @@ The rules in this file are the most important rules.
 The full set of rules is in `references/writing-rules.md`.
 The approved words are in `references/word-list.md`.
 
-The goal of this skill is readable, open text: short sentences, plain words,
-direct statements, and no gate-keeping language.
-Where a strict STE rule and clarity conflict, clarity wins (see the tuning below).
+The goal is highly readable technical text that welcomes readers without
+assuming specialist knowledge. Simplify the language while preserving the
+technical substance. Short sentences support that goal, but brevity is not
+the goal. Where a style rule conflicts with accuracy, completeness for the
+reader's task, or a coherent explanation, those needs win.
 
 ## Scope
 
@@ -53,19 +55,23 @@ this section and `references/writing-rules.md` differ, this section wins.
    Use them freely: "etcd", "kubelet", "TLS certificate", "rolling upgrade",
    "static pod", "OCI image", "systemd unit". Prefer the plain approved word
    when it is equally clear and exact. Do not paraphrase an official name.
-2. **Define an uncommon term once.** The first time you use a term that a new
-   reader cannot know, give a short explanation, a link, or the official name.
-   After that, use the term without apology. This keeps the text open without
-   making it shallow.
-3. **Relaxed sentence limits.** Procedural sentences: maximum 25 words.
-   Descriptive sentences: maximum 30 words. A sentence that states a
-   configuration rule or a data flow can need the extra words. Divide a
-   sentence when it has two topics, not only when it is long.
+2. **Explain essential terms in place.** On first use, explain what an
+   unfamiliar term means or does in this context. Expanding an acronym or
+   linking to a glossary alone is not an explanation. Links supply further
+   detail. Keep the precise term, then use it consistently. Match the depth
+   to the audience and avoid repeating definitions already established.
+3. **Sentence length supports understanding.** Procedural sentences retain
+   a maximum of 25 words. In descriptive text, aim for 30 words or fewer,
+   but keep a longer sentence when it makes a relationship easier to follow.
+   Split overloaded sentences at logical boundaries. Do not delete a
+   condition, definition, or causal link to meet a word count.
 4. **Relaxed modal verbs.** "Can" (possibility), "must" (requirement), and
    "will" (future) stay the default verbs. In descriptive text, "may" is
-   permitted for true optionality and "should" is permitted for a
-   recommendation. Do not use "should" when you mean "must". Never use
-   "shall", "would", or "might".
+   permitted for permission or uncertainty and "should" for a recommendation.
+   "Might" and "could" can express uncertainty, and "would" can describe a
+   conditional outcome. Preserve the source's degree of certainty. Do not
+   change "can fail" to "fails", or a recommendation to a requirement.
+   Avoid "shall" in new prose, but preserve normative language in quotations.
 5. **"-ing" words in technical names.** An "-ing" word that is part of a
    domain term is permitted: "load balancing", "rate limiting", "monitoring
    stack", "the running process". An "-ing" form that shows continuous action
@@ -81,6 +87,37 @@ this section and `references/writing-rules.md` differ, this section wins.
    "control plane high availability". Do not make new noun clusters of more
    than three plain words. Break those with "of", "on", "in", or "for".
 
+## Preserve substance and build an explanation
+
+Before a rewrite, identify the claims, conditions, exceptions, and practical
+consequences that the reader needs. Preserve quantities, prerequisites,
+scope, uncertainty, and citations. A rewrite is not a summary unless the user
+asks for one. Remove redundancy, not information needed to reason or act.
+Keep essential conditions and limits in headings, tables, quick summaries,
+and cleanup instructions as well as the main explanation. A compact version
+must not promise more than the full text. In a workflow, distinguish attempted
+actions, intermediate states, and confirmed outcomes.
+
+Develop each explanatory paragraph around one idea. State the point, then
+connect the relevant facts so the reader can follow how it works and why it
+matters. Use words such as "because", "while", "for example", and "therefore"
+when the relationship supports them. Related clauses can form one thought.
+Avoid sequences of isolated facts followed by an unexplained conclusion such
+as "These are complementary roles." Say how the roles fit together.
+
+Add enough context to bridge gaps for the intended reader. A short example,
+data path, or consequence often helps more than another definition. For a
+formula, explain its quantities, the reasoning behind it, and its assumptions.
+Do not add a background lesson to every paragraph or expand text to meet a length
+target. Keep lists for steps and parallel items, and prose for explanations.
+
+Added context must follow from the supplied material or a verified source.
+Do not invent a mechanism, benefit, prerequisite, or guarantee to improve
+the flow. If a relationship is uncertain, qualify it or identify the gap.
+Keep citations attached to the claims they support. Keep the scope of the
+supporting evidence exact: an available interface or advertised capability
+does not prove that a configured path works or that an application selects it.
+
 ## Step 1: Classify the text
 
 Before you write, classify each part of the text:
@@ -88,7 +125,9 @@ Before you write, classify each part of the text:
 - **Procedural text** tells the reader to do something. Example: "Remove the four bolts."
 - **Descriptive text** gives information. Example: "The pump supplies fuel to the engine."
 
-The two types have different limits. Do not mix the two types in one paragraph.
+The two types have different limits. Keep steps distinct from background
+explanations. A brief reason or condition can accompany a step when it helps
+the reader carry out that step correctly.
 
 ## Step 2: Obey the verb rules
 
@@ -98,21 +137,21 @@ The two types have different limits. Do not mix the two types in one paragraph.
 - Use the active voice. Write "a relay connects the circuits", not "the circuits are connected by a relay". A stative passive that describes system behavior is permitted: "the key is ignored" (see the tuning).
 - In procedures, use the imperative. Write "Set the switch to ON."
 - If there is no agent, use "you" or "we" as the subject.
-- Use "can", "must", and "will" as the default helping verbs. In descriptive text, "may" (optional) and "should" (recommended) are permitted. Do not use "shall", "would", or "might". In procedures, use only "can", "must", and "will".
+- Use "can", "must", and "will" as the default helping verbs. Preserve permission, recommendations, uncertainty, and conditional outcomes as described in the tuning. In procedural instructions, prefer an imperative and keep requirements exact.
 - A past participle after "is" or "are" shows a condition and is permitted. "The wires are disconnected."
 
 ## Step 3: Obey the sentence rules
 
 - Procedural sentences: maximum 25 words.
-- Descriptive sentences: maximum 30 words.
+- Descriptive sentences: aim for 30 words or fewer, with exceptions for clarity.
 - Paragraphs: maximum 6 sentences, and only one topic.
 - Write only one instruction in each sentence. Two actions are permitted only when they occur at the same time.
-- Write only one topic in each sentence. Divide a sentence because it has two topics, not only because it is long.
+- Give each sentence one main idea. Connect related clauses when they explain a cause, condition, contrast, or consequence. Split unrelated ideas.
 - When a condition comes before a command, put a comma after the condition. "If the light comes on, stop the engine."
 - Keep the articles, the subjects, the verbs, and the conjunction "that". Write "make sure that the file exists".
 - Do not use contractions. Write "do not", not "don't".
 - Do not use semicolons. Write two sentences.
-- Use a vertical list for complex text. In a list of commands with "not", write "not" again in each item.
+- Use lists for steps or parallel items. Explain relationships in connected prose. In a list of commands with "not", write "not" again in each item.
 
 ## Step 4: Obey the word rules
 
@@ -124,7 +163,7 @@ The two types have different limits. Do not mix the two types in one paragraph.
 - Do not make phrasal verbs. Write "extinguish the fire", not "put out the fire".
 - Do not use vague words. Write the specific quantity, name, or action.
 - Do not use gate-keeping language. Remove words that talk down to the reader or that hide the real instruction: "simply", "just", "obviously", "trivially", "of course", "as everyone knows". Do not write "simply run `make images`". Write "run `make images`".
-- When you use a domain term for the first time, define it in a short phrase or link to its definition. After that, use the term.
+- Explain an unfamiliar domain term in place on first use. Give its role or meaning, then use the term consistently. A link can provide further detail.
 - Use American English spelling.
 - Common replacements are in `references/substitutions.md`.
 
@@ -137,28 +176,43 @@ The two types have different limits. Do not mix the two types in one paragraph.
 
 ## Step 6: Check your text
 
-After you write, check your text. Do these steps:
+Review meaning and readability before mechanical style:
 
-1. If you can run scripts, run: `python3 scripts/ste_check.py --mode <procedural|descriptive> <file>`.
-2. If you cannot run scripts, do a manual scan of the checklist below.
-3. Correct each error.
-4. Check the text again. Stop only when the text has no errors.
+1. Compare a rewrite with its source. Check that claims, conditions,
+   exceptions, uncertainty, and citations survive. Compare protected literals
+   with the source, including inline commands, diagnostic strings, expected
+   output, and fenced code. Change them only for a verified technical correction
+   and record why. For new text, verify the technical claims and any added
+   explanation against the available sources.
+2. Read each paragraph as a reader new to the subject. Can the reader explain
+   how the facts connect and why the point matters? Add a missing bridge or
+   definition where needed. See `examples/before-after.md`, examples 7–9.
+3. If scripts are available, run the skill's `scripts/ste_check.py` with
+   `python3 <skill-directory>/scripts/ste_check.py --mode <procedural|descriptive|mixed> <file>`.
+   Otherwise use the manual checklist below. Resolve diagnostics in context.
+   Descriptive length and modal warnings prompt review, not automatic cuts.
+4. After structural edits to Markdown, check heading links, navigation,
+   and table formatting. A clearer heading must still have working links.
+5. Recheck affected passages after edits. Stop when the text is accurate,
+   sufficiently complete, and easy to follow. Do not chase a clean report
+   at the expense of meaning or readable prose.
 
 Manual scan checklist:
 
 - Find semicolons and contractions. Remove them.
 - Find "has", "have", and "had" before a past participle. Use the simple past tense.
-- Find "shall", "would", and "might". Remove them. Check that "should" gives a recommendation and "may" gives true optionality. In a procedure, use only "can", "must", and "will".
+- Check modal verbs against the source. Keep distinctions between requirements, recommendations, permission, possibility, and conditional outcomes.
 - Find "-ing" words that show continuous action. Rewrite them. Keep "-ing" words that are part of a technical name.
 - Find passive voice with "by". Make the agent the subject, or use the imperative.
-- Count the words in the longest sentences. Divide sentences that have more than 25 words (procedural) or 30 words (descriptive), or that have two topics.
+- Check procedural sentences against the 25-word limit. Review descriptive sentences over 30 words, but keep useful connections and qualifications.
 - Count the sentences in each paragraph. Divide paragraphs that have more than 6 sentences.
 - Find words that talk down to the reader: "simply", "just", "obviously", "trivially", "of course". Remove them.
 - Treat the word list as a preference. Check that each unapproved word is a technical name, a technical verb, or the clearest word for the meaning.
 
 The check tool cannot find all the errors.
-The tool cannot know if a word has its approved meaning.
-You must also compare your words with `references/word-list.md`.
+The tool cannot assess completeness, technical accuracy, or paragraph flow.
+Use `references/word-list.md` when a word's meaning or use is unclear, with
+the local preference for clear domain vocabulary.
 
 ## Reference files
 

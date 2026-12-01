@@ -4,6 +4,18 @@ This file gives the 53 writing rules of ASD-STE100 (Issue 7) and 4 general recom
 The rules here are not the official text. We wrote them again in STE.
 Get the official specification free of charge from https://www.asd-ste100.org.
 
+## Local tuning of this copy
+
+This copy of the skill is tuned for software and infrastructure documentation.
+The tuning relaxes some of the rules below. Where a rule has a
+"Local tuning" note, that note is the rule to follow. `SKILL.md`, section
+"Tuning for software documentation", is the authority when the files differ.
+
+Local notes identify the affected rules below. The upstream rule text stays
+for reference. The local guidance prioritizes meaning, necessary detail,
+and connected explanations over mechanical brevity. See also "Preserve
+substance and build an explanation" in `SKILL.md`.
+
 ## Contents
 
 - Section 1: Words (rules 1.1 - 1.14)
@@ -22,6 +34,7 @@ In the examples, "Not STE" shows unwanted text. "STE" shows correct text.
 ## Section 1: Words
 
 **Rule 1.1** — You can use only these words: words that the dictionary approves, technical names, and technical verbs.
+- Local tuning: in software text, the domain vocabulary counts as technical names. Treat the approved word list as a strong preference, not a limit. Do not paraphrase an official name.
 
 **Rule 1.2** — Use an approved word only as the part of speech that the dictionary gives.
 - Not STE: "Test the system for leaks." ("test" is approved only as a noun)
@@ -64,6 +77,7 @@ In the examples, "Not STE" shows unwanted text. "STE" shows correct text.
 ## Section 2: Noun clusters
 
 **Rule 2.1** — Write noun clusters of maximum three words. Articles and prepositions do not count. Break long clusters with prepositions.
+- Local tuning: an official technical name can have more than three words ("kubelet serving certificate"). Do not break an official name.
 - Not STE: "the runway light connection resistance calibration"
 - STE: "the calibration of the resistance of the runway light connection"
 
@@ -81,6 +95,7 @@ In the examples, "Not STE" shows unwanted text. "STE" shows correct text.
 **Rule 3.1** — Use only the verb forms that the word list gives.
 
 **Rule 3.2** — Use a verb only to make: the infinitive, the imperative, the simple present tense, the simple past tense, the past participle as an adjective, and the future tense. All other tenses are not permitted.
+- Local tuning: descriptive text can use "may" for permission or uncertainty, "should" for recommendations, "might" and "could" for uncertainty, and "would" for conditional outcomes. Preserve the source's degree of certainty. Prefer imperative instructions without changing the force of a requirement. Avoid "shall" in new prose.
 
 **Rule 3.3** — Use the past participle only as an adjective, before a noun or after "to be" or "to become". This shows a condition and is not the passive voice.
 - Permitted: "The wires are disconnected."
@@ -94,11 +109,13 @@ In the examples, "Not STE" shows unwanted text. "STE" shows correct text.
 - Not STE: "When you are doing this procedure..."
 - STE: "When you do this procedure..."
 - The only approved "-ing" words are: mating, missing, remaining, lighting, opening, routing, servicing, during.
+- Local tuning: an "-ing" word that is part of a software technical name is also permitted: "load balancing", "rate limiting", "monitoring stack", "the running process".
 
 **Rule 3.6** — Use the active voice in procedural text. Use the active voice as much as possible in descriptive text.
 - Make the agent the subject: "A switching relay connects the circuits."
 - Use the imperative: "Continue the test."
 - If there is no agent, use "you" (the reader) or "we" (the writer).
+- Local tuning: a stative passive that describes system behavior is permitted in descriptive text: "the key is ignored", "certificates are issued at boot". Prefer to name the agent when the agent is useful. A passive with "by" is not permitted.
 
 **Rule 3.7** — Use an approved verb to show an action. Do not use a noun or an other part of speech.
 - Not STE: "The ohmmeter gives an indication of 450 ohms."
@@ -107,6 +124,7 @@ In the examples, "Not STE" shows unwanted text. "STE" shows correct text.
 ## Section 4: Sentences
 
 **Rule 4.1** — Write short and clear sentences. Give specific information. Write one topic in each sentence.
+- Local tuning: one main idea can include related clauses that explain a cause, condition, contrast, or consequence. Do not split away the relationship or remove a qualification for brevity.
 - Not STE: "No leaks permitted."
 - STE: "Make sure that there are no leaks."
 
@@ -116,12 +134,14 @@ In the examples, "Not STE" shows unwanted text. "STE" shows correct text.
 - Write "do not", not "don't".
 
 **Rule 4.3** — Use a vertical list for complex text. Put a colon at the end of the first line. In a list of commands with "not", write "not" again in each item.
+- Local tuning: use lists for steps or parallel items. Use connected prose to explain how facts relate.
 
 **Rule 4.4** — Use connecting words to connect sentences with related topics. Examples: "and", "but", "then", "thus", "as a result".
 
 ## Section 5: Procedural writing
 
 **Rule 5.1** — Write short sentences. Use maximum 20 words in each sentence. This limit also applies to warnings and cautions.
+- Local tuning: in software text, the limit is 25 words.
 
 **Rule 5.2** — Write only one instruction in each sentence. Two or more actions in one sentence are permitted only when they occur at the same time.
 - Permitted: "Hold the panel in its position and install the fastener."
@@ -137,12 +157,15 @@ In the examples, "Not STE" shows unwanted text. "STE" shows correct text.
 ## Section 6: Descriptive writing
 
 **Rule 6.1** — Give information gradually. Write one topic in each sentence.
+- Local tuning: explain essential unfamiliar terms in context. An acronym expansion or a link alone does not explain a term's role. Connect related clauses when this helps the explanation.
 
 **Rule 6.2** — Use key words and connecting words to make the structure of the text clear. Use the same key word again in the sentence that follows.
 
 **Rule 6.3** — Write short sentences. Use maximum 25 words in each sentence.
+- Local tuning: aim for 30 words or fewer, with exceptions when a longer sentence makes the relationship clearer. The checker warns rather than errors on descriptive length. Never remove necessary detail to meet the guide.
 
 **Rule 6.4** — Use paragraphs to show related information. Start each paragraph with a topic sentence. The other sentences give more data about the topic.
+- Local tuning: develop a coherent explanation of how the facts connect and why the point matters. Add context supported by the source where the reader needs it, without padding every paragraph.
 
 **Rule 6.5** — Write only one topic in each paragraph.
 
@@ -180,6 +203,7 @@ A warning shows a risk of injury or death to persons. A caution shows a risk of 
 ## Section 9: Writing practices
 
 **Rule 9.1** — When a word-for-word replacement is not sufficient, use a different construction. Make sure that the new sentence keeps the correct meaning. The primary objective is this: the reader must immediately understand each sentence.
+- Local tuning: compare the rewrite with its source for claims, conditions, scope, uncertainty, quantities, prerequisites, and citations. A rewrite is not a summary unless requested. Keep compact headings and tables within the full explanation's conditions and evidence. Compare protected inline commands, diagnostics, expected output, and fenced code with the source. Added explanations need support. Review meaning and paragraph flow before resolving mechanical diagnostics.
 - Not STE: "The oil level must be visible during the test."
 - STE: "Make sure that you can see the oil level during the test."
 

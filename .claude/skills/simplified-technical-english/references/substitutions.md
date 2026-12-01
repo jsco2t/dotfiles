@@ -1,10 +1,16 @@
 # Replacements and technical categories
 
-This file has three parts:
+This file has four parts:
 
 - Part 1: replacements for frequent unapproved words
 - Part 2: the 19 categories of technical names
 - Part 3: the 4 categories of technical verbs.
+- Part 4: gate-keeping words to remove
+
+Note for software text: the approved word list is a preference, not a limit.
+Domain vocabulary counts as technical names. Do not paraphrase an official
+name, and do not replace a domain verb ("restart", "deploy", "snapshot") with
+a weak approved phrase ("do a restart of") when the domain verb is clearer.
 
 ## Part 1: Replacements for frequent unapproved words
 
@@ -111,3 +117,31 @@ Rules for technical verbs:
 - Use an approved verb if one is available. Write "find", not "detect", in a procedure.
 - Do not use a technical verb as a noun (rule 1.13).
 - The past participle of a technical verb is permitted as an adjective. Example: "the reamed hole".
+
+## Part 4: Gate-keeping words to remove
+
+Gate-keeping language talks down to the reader, or hides the real instruction
+behind an attitude. Remove these words. They do not help the reader.
+
+| Word or phrase | What to do |
+|---|---|
+| simply, just, merely | Remove it. Write the instruction without it. |
+| obviously, clearly, of course | Remove it. If the point is not obvious, explain it. |
+| trivial, trivially, easy | Remove it. Say what the reader does, not how it feels. |
+| as everyone knows, needless to say | Remove it. |
+| it goes without saying | Remove it. |
+| no problem, don't worry | Remove it. State the facts. |
+| easy as XYZ, in a few simple steps | Remove it. Give the real steps. |
+| (for) dummies, (for) n00bs, guru, wizard | Remove it. Name the audience in plain words, or name no audience. |
+| Unfortunately, sadly | Remove it or state the fact directly. |
+| Warning: this is complicated | Remove it. Divide the text until it is not complicated. |
+
+The correct text keeps the full instruction and no attitude:
+
+- Gate-keeping: "Simply run `make images` and you're done."
+- Correct: "Run `make images`."
+
+The same rule applies to error messages and release notes. A message that
+blames the user ("you failed to...") is gate-keeping. Write what happened and
+what to do next: "The key `operator: false` is not compatible with this
+profile. Remove the key or select a different profile."

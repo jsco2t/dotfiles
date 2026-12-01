@@ -4,8 +4,10 @@
 This tool finds violations of the STE writing rules in text or Markdown.
 It uses only the Python standard library.
 This copy is tuned for software and infrastructure documentation:
-sentence limits are 25 (procedural) and 30 (descriptive) words,
-"should" and "may" are warnings, and gate-keeping words are errors.
+the sentence limit is 25 words in procedures, while descriptive sentences
+over 30 words prompt review. Modal verbs that need context give warnings,
+and gate-keeping words are errors. Diagnostics cannot assess completeness
+or paragraph coherence. Preserve meaning when you resolve them.
 
 Usage:
     python3 ste_check.py [--mode procedural|descriptive|mixed] FILE...
@@ -49,11 +51,10 @@ ING_NOT_SUFFIX = {
 }
 
 # Rule 3.2 and the dictionary: approved helping verbs are CAN, MUST, WILL.
-# Local tuning: SHOULD and MAY are permitted in descriptive text with an
-# exact meaning (recommendation, true optionality). They give a warning so
-# that the writer checks the meaning. The others are not permitted.
-BANNED_MODALS = {"would", "might", "shall", "ought"}
-WARNED_MODALS = {"should", "may"}
+# Local tuning: keep uncertainty and conditional outcomes. These modals
+# prompt a contextual review, rather than replacement with a stronger claim.
+BANNED_MODALS = {"shall", "ought"}
+WARNED_MODALS = {"should", "may", "might", "could", "would"}
 
 # Local tuning: gate-keeping language. These words talk down to the reader.
 GATEKEEPING = re.compile(
@@ -96,8 +97,7 @@ BE_ING = re.compile(
 SENT_SPLIT = re.compile(r"(?<=[.!?:])\s+")
 WORDISH = re.compile(r"[A-Za-z0-9'&/’-]+")
 
-# Local tuning: sentence length limits are 25 (procedural) and 30
-# (descriptive) words, not the ASD-STE100 20 and 25.
+# Local tuning: 25 words is a procedural limit, 30 a descriptive guideline.
 LIMITS = {"procedural": 25, "descriptive": 30, "mixed": 30}
 
 
@@ -181,13 +181,16 @@ def check_sentence(sent, mode, report, loc):
     limit = LIMITS[mode]
     n = count_words(sent)
     head = sent if len(sent) <= 60 else sent[:57] + "..."
-    if n > 30:
-        report.error(loc, "5.1/6.3", f"sentence has {n} words (max {limit}): \"{head}\"")
-    elif n > 25:
-        if mode == "procedural":
-            report.error(loc, "5.1", f"sentence has {n} words (max 25): \"{head}\"")
-        elif mode == "mixed":
-            report.warn(loc, "5.1", f"sentence has {n} words (max 25 if procedural): \"{head}\"")
+    if mode == "procedural" and n > limit:
+        report.error(loc, "5.1", f"sentence has {n} words (max {limit}): \"{head}\"")
+    elif n > LIMITS["descriptive"]:
+        report.warn(
+            loc, "6.3", f"sentence has {n} words (guide 30): \"{head}\". "
+            "Review clarity without removing context or qualifications. "
+            "If this is an instruction, the limit is 25 words.",
+        )
+    elif mode == "mixed" and n > LIMITS["procedural"]:
+        report.warn(loc, "5.1", f"sentence has {n} words (max 25 if procedural): \"{head}\"")
 
     if ";" in sent:
         report.error(loc, "8.1", f"semicolon found: \"{head}\". Write two sentences.")
@@ -233,18 +236,16 @@ def check_sentence(sent, mode, report, loc):
         if lw in BANNED_MODALS:
             report.error(
                 loc, "3.2",
-                f"\"{word}\" is not approved. Use \"must\" (requirement), \"can\" "
-                f"(possibility), \"will\" (future), or remove it.",
+                f"\"{word}\": state the requirement or recommendation in plain "
+                "language without changing its force.",
             )
         elif lw in WARNED_MODALS:
             report.warn(
                 loc, "3.2",
-                f"\"{word}\" is permitted only in descriptive text with an exact "
-                f"meaning (\"should\" = recommendation, \"may\" = true optionality). "
-                f"In a procedure, use \"must\", \"can\", or \"will\".",
+                f"\"{word}\": check permission, recommendation, uncertainty, or "
+                "conditional meaning in context. Preserve the degree of certainty. "
+                "In instructions, prefer an imperative without changing the requirement.",
             )
-        elif lw == "could":
-            report.warn(loc, "3.2", "\"could\" is approved only as the past tense of \"can\".")
         elif lw.endswith("ing") and len(lw) > 4 and not word.isupper():
             if (lw not in ING_APPROVED and lw not in ING_SOFTWARE
                     and lw not in ING_NOT_SUFFIX):
@@ -354,14 +355,14 @@ def main():
     if report.unknown:
         words = sorted(report.unknown, key=report.unknown.get, reverse=True)
         print(f"\nCHECK   {len(words)} words are not in the approved word list.")
-        print("        Each must be an approved technical name or technical verb:")
+        print("        Review in context. Keep technical terms and the clearest plain words:")
         for chunk in [words[i:i + 10] for i in range(0, len(words), 10)]:
             print("        " + ", ".join(chunk))
 
     print(f"\nResult: {len(report.errors)} errors, {len(report.warnings)} warnings.")
     if not report.errors:
-        print("The text obeys the STE structural rules that this tool can check.")
-        print("This tool cannot make sure that each word has its approved meaning.")
+        print("No structural errors detected under the locally tuned rules.")
+        print("Review warnings in context. This tool cannot assess accuracy, completeness, or coherence.")
     return 1 if report.errors else 0
 
 

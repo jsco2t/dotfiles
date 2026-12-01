@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""ste_check.py - a check tool for ASD-STE100 Simplified Technical English.
+"""ste_check.py - a check tool for Simplified Technical English (tuned copy).
 
 This tool finds violations of the STE writing rules in text or Markdown.
 It uses only the Python standard library.
+This copy is tuned for software and infrastructure documentation:
+the sentence limit is 25 words in procedures, while descriptive sentences
+over 30 words prompt review. Modal verbs that need context give warnings,
+and gate-keeping words are errors. Diagnostics cannot assess completeness
+or paragraph coherence. Preserve meaning when you resolve them.
 
 Usage:
     python3 ste_check.py [--mode procedural|descriptive|mixed] FILE...
@@ -19,22 +24,45 @@ from pathlib import Path
 
 # ---------------------------------------------------------------- constants
 
-# Rule 3.5: the only approved "-ing" words in the STE dictionary.
+# Rule 3.5: the "-ing" words approved in the STE dictionary.
 ING_APPROVED = {
     "mating", "missing", "remaining",          # adjectives
     "lighting", "opening", "routing", "servicing",  # nouns
     "during",                                  # preposition
 }
 
+# Local tuning: "-ing" words that are software technical names. Permitted
+# without a warning when they are part of a domain term.
+ING_SOFTWARE = {
+    "balancing", "billing", "computing", "engineering", "limiting",
+    "logging", "monitoring", "networking", "provisioning", "scheduling",
+    "testing",
+}
+
 # Words that end in "ing" where "ing" is not a verb suffix.
+# Local tuning: also common "-ing" nouns of software documentation.
 ING_NOT_SUFFIX = {
     "ring", "spring", "string", "king", "thing", "wing", "sing",
     "bring", "sting", "swing", "nothing", "anything", "everything",
     "something", "bearing", "ceiling", "morning", "evening",
+    "cabling", "piping", "wiring",
+    "gate-keeping", "keeping", "marketing", "meaning", "spelling",
+    "tuning", "warning", "writing",
 }
 
 # Rule 3.2 and the dictionary: approved helping verbs are CAN, MUST, WILL.
-BANNED_MODALS = {"should", "would", "may", "might", "shall", "ought"}
+# Local tuning: keep uncertainty and conditional outcomes. These modals
+# prompt a contextual review, rather than replacement with a stronger claim.
+BANNED_MODALS = {"shall", "ought"}
+WARNED_MODALS = {"should", "may", "might", "could", "would"}
+
+# Local tuning: gate-keeping language. These words talk down to the reader.
+GATEKEEPING = re.compile(
+    r"\b(?:simply|obviously|trivially|needless to say|of course|"
+    r"as everyone knows|it goes without saying)\b",
+    re.IGNORECASE,
+)
+GATEKEEPING_JUST = re.compile(r"\bjust\b", re.IGNORECASE)
 
 CONTRACTION = re.compile(
     r"\b\w+n't\b|\b\w+'(?:re|ll|ve|m)\b|"
@@ -69,7 +97,8 @@ BE_ING = re.compile(
 SENT_SPLIT = re.compile(r"(?<=[.!?:])\s+")
 WORDISH = re.compile(r"[A-Za-z0-9'&/’-]+")
 
-LIMITS = {"procedural": 20, "descriptive": 25, "mixed": 25}
+# Local tuning: 25 words is a procedural limit, 30 a descriptive guideline.
+LIMITS = {"procedural": 25, "descriptive": 30, "mixed": 30}
 
 
 # ---------------------------------------------------------------- helpers
@@ -152,13 +181,16 @@ def check_sentence(sent, mode, report, loc):
     limit = LIMITS[mode]
     n = count_words(sent)
     head = sent if len(sent) <= 60 else sent[:57] + "..."
-    if n > 25:
-        report.error(loc, "5.1/6.3", f"sentence has {n} words (max {limit}): \"{head}\"")
-    elif n > 20:
-        if mode == "procedural":
-            report.error(loc, "5.1", f"sentence has {n} words (max 20): \"{head}\"")
-        elif mode == "mixed":
-            report.warn(loc, "5.1", f"sentence has {n} words (max 20 if procedural): \"{head}\"")
+    if mode == "procedural" and n > limit:
+        report.error(loc, "5.1", f"sentence has {n} words (max {limit}): \"{head}\"")
+    elif n > LIMITS["descriptive"]:
+        report.warn(
+            loc, "6.3", f"sentence has {n} words (guide 30): \"{head}\". "
+            "Review clarity without removing context or qualifications. "
+            "If this is an instruction, the limit is 25 words.",
+        )
+    elif mode == "mixed" and n > LIMITS["procedural"]:
+        report.warn(loc, "5.1", f"sentence has {n} words (max 25 if procedural): \"{head}\"")
 
     if ";" in sent:
         report.error(loc, "8.1", f"semicolon found: \"{head}\". Write two sentences.")
@@ -166,6 +198,20 @@ def check_sentence(sent, mode, report, loc):
     m = CONTRACTION.search(sent)
     if m:
         report.error(loc, "4.2", f"contraction \"{m.group(0)}\": write the full words.")
+
+    m = GATEKEEPING.search(sent)
+    if m:
+        report.error(
+            loc, "substitutions.md Part 4",
+            f"gate-keeping word \"{m.group(0)}\": remove it. Write the instruction without the attitude.",
+        )
+
+    m = GATEKEEPING_JUST.search(sent)
+    if m:
+        report.warn(
+            loc, "substitutions.md Part 4",
+            f"\"just\": remove it, or write \"only\" when you mean \"only\".",
+        )
 
     m = HAVE_PARTICIPLE.search(sent)
     if m:
@@ -190,13 +236,19 @@ def check_sentence(sent, mode, report, loc):
         if lw in BANNED_MODALS:
             report.error(
                 loc, "3.2",
-                f"\"{word}\" is not approved. Use \"must\" (requirement), \"can\" "
-                f"(possibility), \"will\" (future), or remove it.",
+                f"\"{word}\": state the requirement or recommendation in plain "
+                "language without changing its force.",
             )
-        elif lw == "could":
-            report.warn(loc, "3.2", "\"could\" is approved only as the past tense of \"can\".")
+        elif lw in WARNED_MODALS:
+            report.warn(
+                loc, "3.2",
+                f"\"{word}\": check permission, recommendation, uncertainty, or "
+                "conditional meaning in context. Preserve the degree of certainty. "
+                "In instructions, prefer an imperative without changing the requirement.",
+            )
         elif lw.endswith("ing") and len(lw) > 4 and not word.isupper():
-            if lw not in ING_APPROVED and lw not in ING_NOT_SUFFIX:
+            if (lw not in ING_APPROVED and lw not in ING_SOFTWARE
+                    and lw not in ING_NOT_SUFFIX):
                 report.warn(
                     loc, "3.5",
                     f"\"{word}\": an \"-ing\" form is permitted only in a technical name.",
@@ -237,8 +289,25 @@ def check_text(text, mode, report, name, approved):
             continue
         lines = par.splitlines()
         bullet = re.compile(r"\s*(?:[-*+]|\d+\.)\s")
-        items = [l for l in lines if bullet.match(l)]
-        prose = [l for l in lines if not bullet.match(l)]
+        # Local tuning: a list item can wrap over more than one line. An
+        # indented line after a bullet line is part of that item, not prose.
+        items = []
+        prose = []
+        cur = None
+        for l in lines:
+            if bullet.match(l):
+                if cur is not None:
+                    items.append(cur)
+                cur = l
+            elif cur is not None and l[:1].isspace() and l.strip():
+                cur = cur + " " + l.strip()
+            elif l.strip():
+                if cur is not None:
+                    items.append(cur)
+                    cur = None
+                prose.append(l)
+        if cur is not None:
+            items.append(cur)
         # a list item counts as its own sentence (rule 8.4)
         for l in items:
             item = re.sub(r"^\s*(?:[-*+]|\d+\.)\s+", "", l)
@@ -286,14 +355,14 @@ def main():
     if report.unknown:
         words = sorted(report.unknown, key=report.unknown.get, reverse=True)
         print(f"\nCHECK   {len(words)} words are not in the approved word list.")
-        print("        Each must be an approved technical name or technical verb:")
+        print("        Review in context. Keep technical terms and the clearest plain words:")
         for chunk in [words[i:i + 10] for i in range(0, len(words), 10)]:
             print("        " + ", ".join(chunk))
 
     print(f"\nResult: {len(report.errors)} errors, {len(report.warnings)} warnings.")
     if not report.errors:
-        print("The text obeys the STE structural rules that this tool can check.")
-        print("This tool cannot make sure that each word has its approved meaning.")
+        print("No structural errors detected under the locally tuned rules.")
+        print("Review warnings in context. This tool cannot assess accuracy, completeness, or coherence.")
     return 1 if report.errors else 0
 
 

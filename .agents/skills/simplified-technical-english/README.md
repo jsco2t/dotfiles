@@ -11,7 +11,10 @@ no dependency on a specific agent or vendor. The relaxations are in the
 section "Tuning for software documentation" in `SKILL.md`. `UPSTREAM.md` lists
 every local modification.
 
-The skill obeys the rules that it gives. This README is in STE.
+This copy uses STE as a basis for clear writing. It prioritizes accurate,
+connected explanations over brevity and does not claim strict STE compliance.
+It preserves technical detail, explains unfamiliar terms in context, and
+keeps the conditions and caveats that readers need.
 
 ## Example
 
@@ -64,21 +67,26 @@ Run the check tool on a file or on standard input:
 
 The tool finds these errors:
 
-- Sentences that have too many words (25 words in procedural text, 30 words in descriptive text)
+- Procedural sentences over 25 words (errors), and descriptive sentences over 30 words (review warnings)
 - Paragraphs that have more than six sentences
 - Verb forms that are not approved, and the passive voice with "by"
 - Semicolons, contractions, and helping verbs that are not approved
 - Gate-keeping words, for example "simply" and "obviously"
-- Words that are not in the approved word list.
+- Words outside the approved word list (a list for contextual review).
 
-In this copy, "should" and "may" give a warning, not an error. The tool asks
-you to check that the meaning is exact.
+In this copy, "should", "may", "might", "could", and "would" give warnings
+for review in context. Keep recommendations, uncertainty, and conditional
+outcomes intact. In mixed mode, length warnings ask you to distinguish
+instructions from descriptions. Use procedural mode to enforce the step limit.
 
 The tool uses only Python 3. The tool shows each error and its rule number.
 
 ## Limits of the skill
 
-The tool cannot find all the errors.
+The tool cannot assess technical accuracy, completeness, or paragraph flow.
+Compare a rewrite with its source, then read it for connected explanations.
+Resolve diagnostics with judgment. Do not remove useful information to get
+a clean report. Examples 7–9 in `examples/before-after.md` show this balance.
 The tool cannot know if a word has its approved meaning.
 A person who knows STE must also examine an important text.
 This skill is not an official ASD document.

@@ -11,8 +11,10 @@ The tuning relaxes some of the rules below. Where a rule has a
 "Local tuning" note, that note is the rule to follow. `SKILL.md`, section
 "Tuning for software documentation", is the authority when the files differ.
 
-Tuning applies to these rules: 1.1, 2.1, 3.2, 3.5, 3.6, 5.1, and 6.3.
-Each of these rules has a "Local tuning" note with the relaxed limit.
+Local notes identify the affected rules below. The upstream rule text stays
+for reference. The local guidance prioritizes meaning, necessary detail,
+and connected explanations over mechanical brevity. See also "Preserve
+substance and build an explanation" in `SKILL.md`.
 
 ## Contents
 
@@ -93,7 +95,7 @@ In the examples, "Not STE" shows unwanted text. "STE" shows correct text.
 **Rule 3.1** — Use only the verb forms that the word list gives.
 
 **Rule 3.2** — Use a verb only to make: the infinitive, the imperative, the simple present tense, the simple past tense, the past participle as an adjective, and the future tense. All other tenses are not permitted.
-- Local tuning: in descriptive text, "may" (true optionality) and "should" (recommendation) are also permitted. In procedures, use only "can", "must", and "will". Never use "shall", "would", or "might".
+- Local tuning: descriptive text can use "may" for permission or uncertainty, "should" for recommendations, "might" and "could" for uncertainty, and "would" for conditional outcomes. Preserve the source's degree of certainty. Prefer imperative instructions without changing the force of a requirement. Avoid "shall" in new prose.
 
 **Rule 3.3** — Use the past participle only as an adjective, before a noun or after "to be" or "to become". This shows a condition and is not the passive voice.
 - Permitted: "The wires are disconnected."
@@ -122,6 +124,7 @@ In the examples, "Not STE" shows unwanted text. "STE" shows correct text.
 ## Section 4: Sentences
 
 **Rule 4.1** — Write short and clear sentences. Give specific information. Write one topic in each sentence.
+- Local tuning: one main idea can include related clauses that explain a cause, condition, contrast, or consequence. Do not split away the relationship or remove a qualification for brevity.
 - Not STE: "No leaks permitted."
 - STE: "Make sure that there are no leaks."
 
@@ -131,6 +134,7 @@ In the examples, "Not STE" shows unwanted text. "STE" shows correct text.
 - Write "do not", not "don't".
 
 **Rule 4.3** — Use a vertical list for complex text. Put a colon at the end of the first line. In a list of commands with "not", write "not" again in each item.
+- Local tuning: use lists for steps or parallel items. Use connected prose to explain how facts relate.
 
 **Rule 4.4** — Use connecting words to connect sentences with related topics. Examples: "and", "but", "then", "thus", "as a result".
 
@@ -153,13 +157,15 @@ In the examples, "Not STE" shows unwanted text. "STE" shows correct text.
 ## Section 6: Descriptive writing
 
 **Rule 6.1** — Give information gradually. Write one topic in each sentence.
+- Local tuning: explain essential unfamiliar terms in context. An acronym expansion or a link alone does not explain a term's role. Connect related clauses when this helps the explanation.
 
 **Rule 6.2** — Use key words and connecting words to make the structure of the text clear. Use the same key word again in the sentence that follows.
 
 **Rule 6.3** — Write short sentences. Use maximum 25 words in each sentence.
-- Local tuning: in software text, the limit is 30 words. Divide a sentence when it has two topics, not only when it is long.
+- Local tuning: aim for 30 words or fewer, with exceptions when a longer sentence makes the relationship clearer. The checker warns rather than errors on descriptive length. Never remove necessary detail to meet the guide.
 
 **Rule 6.4** — Use paragraphs to show related information. Start each paragraph with a topic sentence. The other sentences give more data about the topic.
+- Local tuning: develop a coherent explanation of how the facts connect and why the point matters. Add context supported by the source where the reader needs it, without padding every paragraph.
 
 **Rule 6.5** — Write only one topic in each paragraph.
 
@@ -197,6 +203,7 @@ A warning shows a risk of injury or death to persons. A caution shows a risk of 
 ## Section 9: Writing practices
 
 **Rule 9.1** — When a word-for-word replacement is not sufficient, use a different construction. Make sure that the new sentence keeps the correct meaning. The primary objective is this: the reader must immediately understand each sentence.
+- Local tuning: compare the rewrite with its source for claims, conditions, scope, uncertainty, quantities, prerequisites, and citations. A rewrite is not a summary unless requested. Keep compact headings and tables within the full explanation's conditions and evidence. Compare protected inline commands, diagnostics, expected output, and fenced code with the source. Added explanations need support. Review meaning and paragraph flow before resolving mechanical diagnostics.
 - Not STE: "The oil level must be visible during the test."
 - STE: "Make sure that you can see the oil level during the test."
 

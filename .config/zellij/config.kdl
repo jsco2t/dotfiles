@@ -152,6 +152,10 @@ show_release_notes false
             Write 0;
             SwitchToMode "Normal";
         }
+
+        // Session management
+        bind "d" { SwitchToMode "Normal"; Detach; }
+        bind "Shift q" { Quit; }
     }
 
     // --------------------------------------------------------
@@ -284,9 +288,5 @@ on_force_close "detach"
 // Do not implicitly change keyboard modes when scrolling.
 // On versions that support this option.
 scroll_mode_sync false
-
-// Session management
-bind "d" { SwitchToMode "Normal"; Detach; }
-bind "Shift q" { Quit; }
 
 on_quit "ask_quit"

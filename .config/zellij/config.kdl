@@ -412,5 +412,7 @@ plugins {
         hide_zellij true
         mode_indicator true
         tooltip "Ctrl ]"
+        contextual_help true
+        contextual_help_delay_ms 0
     }
 }

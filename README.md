@@ -2,6 +2,9 @@
 
 linux/macos environment files
 
+Zellij's Vim-inspired bindings are documented in the
+[Zellij keyboard reference](.config/zellij/README.md).
+
 ## Overview
 
 You can cherry-pick individual files from this repository as needed. Alternatively this repository is setup in such a way

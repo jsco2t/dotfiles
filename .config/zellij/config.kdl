@@ -1,7 +1,6 @@
 // THEME/UI
 // ==================================================
-// theme "flexoki-dark"
-theme "nightfox"
+theme "graphite-dark"
 default_layout "compact-top"
 
 session_indicator true

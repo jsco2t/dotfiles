@@ -1,0 +1,210 @@
+// ============================================================
+// Graphite Dark
+// Custom Zellij theme matching Kitty and Starship
+// ============================================================
+
+themes {
+    graphite-dark {
+
+        // ----------------------------------------------------
+        // Standard text
+        // ----------------------------------------------------
+
+        text_unselected {
+            base        "#C2C4C4"
+            background  "#1B1D1E"
+            emphasis_0  "#ED923F"
+            emphasis_1  "#53B8BE"
+            emphasis_2  "#75BE60"
+            emphasis_3  "#9A79D8"
+        }
+
+        text_selected {
+            base        "#E1E3E3"
+            background  "#3B4042"
+            emphasis_0  "#ED923F"
+            emphasis_1  "#53B8BE"
+            emphasis_2  "#75BE60"
+            emphasis_3  "#AD8BEA"
+        }
+
+        // ----------------------------------------------------
+        // Tabs, ribbons and mode indicators
+        // ----------------------------------------------------
+
+        ribbon_unselected {
+            base        "#C2C4C4"
+            background  "#303436"
+            emphasis_0  "#ED923F"
+            emphasis_1  "#91A7AC"
+            emphasis_2  "#53B8BE"
+            emphasis_3  "#F47C64"
+        }
+
+        ribbon_selected {
+            base        "#53B8BE"
+            background  "#3B4042"
+            emphasis_0  "#ED923F"
+            emphasis_1  "#E1E3E3"
+            emphasis_2  "#6CC8CB"
+            emphasis_3  "#F47C64"
+        }
+
+        ribbon_hover {
+            base        "#E1E3E3"
+            background  "#3B4042"
+            emphasis_0  "#ED923F"
+            emphasis_1  "#6CC8CB"
+            emphasis_2  "#8ACD72"
+            emphasis_3  "#F47C64"
+        }
+
+        // ----------------------------------------------------
+        // Pane frames
+        // ----------------------------------------------------
+
+        frame_unselected {
+            base        "#657073"
+            background  "#1B1D1E"
+            emphasis_0  "#D7AB50"
+            emphasis_1  "#489CE0"
+            emphasis_2  "#91A7AC"
+            emphasis_3  "#9A79D8"
+        }
+
+        frame_selected {
+            base        "#53B8BE"
+            background  "#1B1D1E"
+            emphasis_0  "#ED923F"
+            emphasis_1  "#489CE0"
+            emphasis_2  "#75BE60"
+            emphasis_3  "#9A79D8"
+        }
+
+        frame_highlight {
+            base        "#ED923F"
+            background  "#1B1D1E"
+            emphasis_0  "#53B8BE"
+            emphasis_1  "#9A79D8"
+            emphasis_2  "#D7AB50"
+            emphasis_3  "#ED923F"
+        }
+
+        // ----------------------------------------------------
+        // Tables
+        // ----------------------------------------------------
+
+        table_title {
+            base        "#53B8BE"
+            background  "#262A2C"
+            emphasis_0  "#ED923F"
+            emphasis_1  "#489CE0"
+            emphasis_2  "#75BE60"
+            emphasis_3  "#9A79D8"
+        }
+
+        table_cell_unselected {
+            base        "#C2C4C4"
+            background  "#1B1D1E"
+            emphasis_0  "#ED923F"
+            emphasis_1  "#53B8BE"
+            emphasis_2  "#75BE60"
+            emphasis_3  "#9A79D8"
+        }
+
+        table_cell_selected {
+            base        "#E1E3E3"
+            background  "#303436"
+            emphasis_0  "#ED923F"
+            emphasis_1  "#53B8BE"
+            emphasis_2  "#75BE60"
+            emphasis_3  "#AD8BEA"
+        }
+
+        // ----------------------------------------------------
+        // Lists and menus
+        // ----------------------------------------------------
+
+        list_unselected {
+            base        "#C2C4C4"
+            background  "#1B1D1E"
+            emphasis_0  "#ED923F"
+            emphasis_1  "#53B8BE"
+            emphasis_2  "#75BE60"
+            emphasis_3  "#9A79D8"
+        }
+
+        list_selected {
+            base        "#E1E3E3"
+            background  "#303436"
+            emphasis_0  "#ED923F"
+            emphasis_1  "#53B8BE"
+            emphasis_2  "#75BE60"
+            emphasis_3  "#AD8BEA"
+        }
+
+        // ----------------------------------------------------
+        // Command exit status
+        // ----------------------------------------------------
+
+        exit_code_success {
+            base        "#75BE60"
+            background  "#1B1D1E"
+            emphasis_0  "#53B8BE"
+            emphasis_1  "#91A7AC"
+            emphasis_2  "#8ACD72"
+            emphasis_3  "#489CE0"
+        }
+
+        exit_code_error {
+            base        "#EB6957"
+            background  "#1B1D1E"
+            emphasis_0  "#D7AB50"
+            emphasis_1  "#ED923F"
+            emphasis_2  "#91A7AC"
+            emphasis_3  "#9A79D8"
+        }
+
+        // ----------------------------------------------------
+        // Multiplayer colors
+        // ----------------------------------------------------
+
+        multiplayer_user_colors {
+            player_1    "#53B8BE"
+            player_2    "#489CE0"
+            player_3    "#75BE60"
+            player_4    "#D7AB50"
+            player_5    "#9A79D8"
+            player_6    "#ED923F"
+            player_7    "#EB6957"
+            player_8    "#91A7AC"
+            player_9    "#68AEEB"
+            player_10   "#E1E3E3"
+        }
+
+        // ----------------------------------------------------
+        // Normal and bright ANSI terminal colors
+        // Identical to Kitty's Graphite Dark theme
+        // ----------------------------------------------------
+
+        terminal_colors {
+            black           "#141617"
+            red             "#EB6957"
+            green           "#75BE60"
+            yellow          "#D7AB50"
+            blue            "#489CE0"
+            magenta         "#9A79D8"
+            cyan            "#53B8BE"
+            white           "#C2C4C4"
+
+            bright_black    "#657073"
+            bright_red      "#F47C64"
+            bright_green    "#8ACD72"
+            bright_yellow   "#E8BF66"
+            bright_blue     "#68AEEB"
+            bright_magenta  "#AD8BEA"
+            bright_cyan     "#6CC8CB"
+            bright_white    "#E1E3E3"
+        }
+    }
+}

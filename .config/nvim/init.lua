@@ -134,7 +134,8 @@ vim.pack.add({
   { src = "https://github.com/folke/tokyonight.nvim", version = range("*") },
 })
 
-vim.cmd.colorscheme("tokyonight-night")
+vim.opt.termguicolors = true
+vim.cmd.colorscheme("graphite-dark")
 
 -- Update commands. Nothing here runs on its own.
 local uc = vim.api.nvim_create_user_command

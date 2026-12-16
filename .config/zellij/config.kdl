@@ -376,6 +376,20 @@ keybinds clear-defaults=true {
             SwitchToMode "Normal";
         }
     }
+
+    // ====================================================
+    // GLOBAL KEYBINDINGS
+    // ====================================================
+
+    shared {
+        bind "Ctrl ]" {
+            MessagePlugin "compact-bar" {
+                name "toggle_tooltip"
+                tooltip "Ctrl ]"
+                payload "1"
+            }
+        }
+    }
 }
 
 // Keep pane boundaries visible.

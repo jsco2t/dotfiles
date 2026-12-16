@@ -1,4 +1,4 @@
-theme = "zed_onedark_md"
+theme = "graphite-dark"
 
 [editor]
 line-number = "absolute"

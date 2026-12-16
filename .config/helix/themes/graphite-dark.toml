@@ -1,0 +1,417 @@
+# ============================================================
+# Graphite Dark
+#
+# Custom Helix Editor theme
+# Coordinated with Kitty, Starship and Zellij
+# ============================================================
+
+
+# ------------------------------------------------------------
+# Syntax: Attributes and types
+# ------------------------------------------------------------
+
+"attribute" = "yellow"
+
+"type" = "cyan"
+"type.builtin" = "cyan"
+"type.parameter" = "cyan"
+"type.enum" = "cyan"
+"type.enum.variant" = "orange"
+
+"constructor" = "cyan"
+
+
+# ------------------------------------------------------------
+# Syntax: Constants
+# ------------------------------------------------------------
+
+"constant" = "orange"
+"constant.builtin" = "orange"
+"constant.builtin.boolean" = "orange"
+"constant.character" = "green"
+"constant.character.escape" = "yellow"
+"constant.numeric" = "orange"
+"constant.numeric.integer" = "orange"
+"constant.numeric.float" = "orange"
+
+
+# ------------------------------------------------------------
+# Syntax: Strings
+# ------------------------------------------------------------
+
+"string" = "green"
+"string.regexp" = "yellow"
+"string.special" = "cyan"
+"string.special.path" = "green"
+"string.special.symbol" = "orange"
+"string.special.url" = { fg = "blue", underline = { style = "line" } }
+
+
+# ------------------------------------------------------------
+# Syntax: Comments
+# ------------------------------------------------------------
+
+"comment" = { fg = "comment", modifiers = ["italic"] }
+"comment.documentation" = { fg = "comment_doc", modifiers = ["italic"] }
+"comment.line.documentation" = { fg = "comment_doc", modifiers = ["italic"] }
+"comment.block.documentation" = { fg = "comment_doc", modifiers = ["italic"] }
+"comment.unused" = "slate"
+
+
+# ------------------------------------------------------------
+# Syntax: Variables
+# ------------------------------------------------------------
+
+"variable" = "foreground"
+"variable.builtin" = "purple"
+"variable.parameter" = "foreground"
+"variable.other.member" = "foreground"
+
+"label" = "orange"
+
+
+# ------------------------------------------------------------
+# Syntax: Punctuation and operators
+# ------------------------------------------------------------
+
+"punctuation" = "foreground"
+"punctuation.delimiter" = "steel"
+"punctuation.bracket" = "foreground"
+"punctuation.special" = "cyan"
+
+"operator" = "foreground"
+
+
+# ------------------------------------------------------------
+# Syntax: Keywords
+# ------------------------------------------------------------
+
+"keyword" = "purple"
+"keyword.control" = "purple"
+"keyword.control.conditional" = "purple"
+"keyword.control.repeat" = "purple"
+"keyword.control.import" = "purple"
+"keyword.control.return" = "purple"
+"keyword.control.exception" = "purple"
+
+"keyword.operator" = "purple"
+"keyword.directive" = "purple"
+"keyword.function" = "purple"
+"keyword.storage" = "purple"
+"keyword.storage.type" = "purple"
+"keyword.storage.modifier" = "purple"
+
+
+# ------------------------------------------------------------
+# Syntax: Functions
+# ------------------------------------------------------------
+
+"function" = "blue"
+"function.builtin" = "blue"
+"function.method" = "blue"
+"function.macro" = "blue"
+"function.special" = "cyan"
+
+
+# ------------------------------------------------------------
+# Syntax: Tags, namespaces and special elements
+# ------------------------------------------------------------
+
+"tag" = "blue"
+"tag.builtin" = "blue"
+"namespace" = "cyan"
+"special" = "orange"
+
+
+# ------------------------------------------------------------
+# Markdown and documentation
+# ------------------------------------------------------------
+
+"markup.normal" = "foreground"
+
+"markup.heading" = { fg = "cyan", modifiers = ["bold"] }
+"markup.heading.1" = { fg = "cyan", modifiers = ["bold"] }
+"markup.heading.2" = { fg = "blue", modifiers = ["bold"] }
+"markup.heading.3" = { fg = "purple", modifiers = ["bold"] }
+"markup.heading.4" = "cyan"
+"markup.heading.5" = "blue"
+"markup.heading.6" = "purple"
+"markup.heading.marker" = "slate"
+
+"markup.list" = "orange"
+"markup.list.unnumbered" = "orange"
+"markup.list.numbered" = "orange"
+"markup.list.checked" = "green"
+"markup.list.unchecked" = "steel"
+
+"markup.bold" = { fg = "bright_white", modifiers = ["bold"] }
+"markup.italic" = { fg = "foreground", modifiers = ["italic"] }
+"markup.strikethrough" = { fg = "steel", modifiers = ["crossed_out"] }
+
+"markup.link.url" = { fg = "blue", underline = { style = "line" } }
+"markup.link.label" = "cyan"
+"markup.link.text" = "cyan"
+
+"markup.quote" = { fg = "steel", modifiers = ["italic"] }
+
+"markup.raw" = "green"
+"markup.raw.inline" = "green"
+"markup.raw.block" = "foreground"
+
+
+# ------------------------------------------------------------
+# Diff and version control
+# ------------------------------------------------------------
+
+"diff.plus" = "green"
+"diff.minus" = "red"
+"diff.delta" = "blue"
+"diff.delta.moved" = "cyan"
+"diff.delta.conflict" = "orange"
+
+"diff.plus.gutter" = "green"
+"diff.minus.gutter" = "red"
+"diff.delta.gutter" = "blue"
+
+
+# ------------------------------------------------------------
+# UI: Background and general text
+# ------------------------------------------------------------
+
+"ui.background" = { fg = "foreground", bg = "background" }
+"ui.background.separator" = "slate"
+
+"ui.text" = "foreground"
+"ui.text.inactive" = "steel"
+"ui.text.info" = "cyan"
+"ui.text.directory" = "orange"
+"ui.text.symlink" = "cyan"
+"ui.text.focus" = { fg = "bright_white", modifiers = ["bold"] }
+
+"ui.window" = "band_light"
+
+
+# ------------------------------------------------------------
+# UI: Cursor
+# ------------------------------------------------------------
+
+"ui.cursor" = { fg = "background", bg = "foreground" }
+"ui.cursor.primary" = { fg = "background", bg = "foreground" }
+
+"ui.cursor.normal" = { fg = "background", bg = "foreground" }
+"ui.cursor.insert" = { fg = "background", bg = "green" }
+"ui.cursor.select" = { fg = "background", bg = "orange" }
+
+"ui.cursor.primary.normal" = { fg = "background", bg = "foreground" }
+"ui.cursor.primary.insert" = { fg = "background", bg = "green" }
+"ui.cursor.primary.select" = { fg = "background", bg = "orange" }
+
+"ui.cursor.match" = { fg = "yellow", bg = "band_light", modifiers = ["bold"] }
+
+
+# ------------------------------------------------------------
+# UI: Selections and highlights
+# ------------------------------------------------------------
+
+"ui.selection" = { bg = "band_medium" }
+"ui.selection.primary" = { bg = "band_light" }
+
+"ui.highlight" = { bg = "band_medium" }
+"ui.highlight.frameline" = { bg = "band_light" }
+
+"ui.cursorline.primary" = { bg = "band_dark" }
+"ui.cursorline.secondary" = { bg = "band_dark" }
+
+"ui.cursorcolumn.primary" = { bg = "band_dark" }
+"ui.cursorcolumn.secondary" = { bg = "band_dark" }
+
+
+# ------------------------------------------------------------
+# UI: Line numbers and gutter
+# ------------------------------------------------------------
+
+"ui.gutter" = { bg = "background" }
+"ui.gutter.selected" = { bg = "band_dark" }
+
+"ui.linenr" = { fg = "slate", bg = "background" }
+"ui.linenr.selected" = { fg = "foreground", bg = "band_dark", modifiers = [
+  "bold",
+] }
+
+
+# ------------------------------------------------------------
+# UI: Statusline
+# ------------------------------------------------------------
+
+"ui.statusline" = { fg = "foreground", bg = "band_medium" }
+"ui.statusline.inactive" = { fg = "steel", bg = "band_dark" }
+
+"ui.statusline.normal" = { fg = "background", bg = "cyan", modifiers = [
+  "bold",
+] }
+"ui.statusline.insert" = { fg = "background", bg = "green", modifiers = [
+  "bold",
+] }
+"ui.statusline.select" = { fg = "background", bg = "orange", modifiers = [
+  "bold",
+] }
+
+"ui.statusline.separator" = "slate"
+
+
+# ------------------------------------------------------------
+# UI: Bufferline
+# ------------------------------------------------------------
+
+"ui.bufferline" = { fg = "steel", bg = "band_dark" }
+"ui.bufferline.active" = { fg = "cyan", bg = "band_medium", modifiers = [
+  "bold",
+] }
+"ui.bufferline.background" = { bg = "band_dark" }
+
+
+# ------------------------------------------------------------
+# UI: Menus and completion
+# ------------------------------------------------------------
+
+"ui.menu" = { fg = "foreground", bg = "band_dark" }
+"ui.menu.selected" = { fg = "bright_white", bg = "band_light", modifiers = [
+  "bold",
+] }
+"ui.menu.scroll" = { fg = "slate", bg = "band_dark" }
+
+
+# ------------------------------------------------------------
+# UI: Pickers
+# ------------------------------------------------------------
+
+"ui.picker.header" = { fg = "steel", bg = "band_dark" }
+"ui.picker.header.column" = { fg = "steel" }
+"ui.picker.header.column.active" = { fg = "cyan", modifiers = [
+  "bold",
+], underline = { style = "line" } }
+
+
+# ------------------------------------------------------------
+# UI: Popups and help
+# ------------------------------------------------------------
+
+"ui.popup" = { fg = "foreground", bg = "band_dark" }
+"ui.popup.info" = { fg = "foreground", bg = "band_medium" }
+"ui.help" = { fg = "foreground", bg = "band_medium" }
+
+
+# ------------------------------------------------------------
+# UI: Virtual text and guides
+# ------------------------------------------------------------
+
+"ui.virtual" = "slate"
+"ui.virtual.whitespace" = "band_light"
+"ui.virtual.indent-guide" = "band_light"
+"ui.virtual.wrap" = "slate"
+
+"ui.virtual.ruler" = { bg = "band_dark" }
+
+"ui.virtual.inlay-hint" = { fg = "steel" }
+"ui.virtual.inlay-hint.parameter" = { fg = "steel", modifiers = ["italic"] }
+"ui.virtual.inlay-hint.type" = { fg = "steel", modifiers = ["italic"] }
+
+"ui.virtual.jump-label" = { fg = "background", bg = "orange", modifiers = [
+  "bold",
+] }
+
+
+# ------------------------------------------------------------
+# Diagnostics
+# ------------------------------------------------------------
+
+"warning" = "yellow"
+"error" = "red"
+"info" = "blue"
+"hint" = "steel"
+"debug" = "purple"
+
+"warning.diagnostic.inline" = "yellow"
+"error.diagnostic.inline" = "red"
+"info.diagnostic.inline" = "blue"
+"hint.diagnostic.inline" = "steel"
+
+"diagnostic" = { underline = { color = "steel", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "steel", style = "dotted" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+
+# ------------------------------------------------------------
+# Debugger
+# ------------------------------------------------------------
+
+"ui.debug.breakpoint" = "red"
+"ui.debug.active" = "orange"
+
+
+# ------------------------------------------------------------
+# Snippet placeholders
+# ------------------------------------------------------------
+
+"tabstop" = { fg = "cyan", bg = "band_medium", underline = { style = "line" } }
+
+
+# ------------------------------------------------------------
+# Rainbow brackets
+# ------------------------------------------------------------
+
+rainbow = ["foreground", "cyan", "purple", "blue", "orange", "green", "yellow"]
+
+
+# ============================================================
+# COLOR PALETTE
+#
+# Shared with Kitty, Starship and Zellij.
+# All color adjustments should be made here.
+# ============================================================
+
+[palette]
+
+# Primary colors
+background = "#1B1D1E"
+foreground = "#C2C4C4"
+
+# Background bands
+band_dark = "#262A2C"
+band_medium = "#303436"
+band_light = "#3B4042"
+
+# Normal ANSI colors
+black = "#141617"
+red = "#EB6957"
+green = "#75BE60"
+yellow = "#D7AB50"
+blue = "#489CE0"
+purple = "#9A79D8"
+cyan = "#53B8BE"
+white = "#C2C4C4"
+
+# Bright ANSI colors
+bright_black = "#657073"
+bright_red = "#F47C64"
+bright_green = "#8ACD72"
+bright_yellow = "#E8BF66"
+bright_blue = "#68AEEB"
+bright_purple = "#AD8BEA"
+bright_cyan = "#6CC8CB"
+bright_white = "#E1E3E3"
+
+# Additional Graphite accent colors
+orange = "#ED923F"
+steel = "#91A7AC"
+muted_teal = "#9CBDBE"
+slate = "#657073"
+
+# Documentation and comment colors
+comment = "#779C89"
+comment_doc = "#8CB3A1"

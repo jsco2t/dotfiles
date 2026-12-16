@@ -12,7 +12,7 @@ themes {
 
         text_unselected {
             base        "#C2C4C4"
-            background  "#1B1D1E"
+            background  "#262A2C"
             emphasis_0  "#ED923F"
             emphasis_1  "#53B8BE"
             emphasis_2  "#75BE60"
@@ -43,7 +43,7 @@ themes {
 
         ribbon_selected {
             base        "#53B8BE"
-            background  "#3B4042"
+            background  "#243D40"
             emphasis_0  "#ED923F"
             emphasis_1  "#E1E3E3"
             emphasis_2  "#6CC8CB"

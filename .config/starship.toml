@@ -1,29 +1,24 @@
-### COLORS ###
-# purple: #5f5fd7
-# bright-blue: #61afef
-# tmux-light-blue: #87afaf
-# wezterm-blue: #3785c4
-# light-blue: #87afaf
-# med-dark-grey 3a3a3a or 4b5263
-# tmux-yellow: #ffaf00
-# wezterm-yellow: #fd8b25
-# wezterm-cyan: #48afb5
-# color references (tmux --> hex: http://www.calmar.ws/vim/256-xterm-24bit-rgb-color-chart.html)
+# ============================================================
+# Graphite
+# Custom Starship prompt theme
+# ============================================================
+
+palette = "graphite"
 
 format = """
 $custom\
 $time\
-[](bg:#3a3a3a fg:#4e4e4e)\
+[](bg:band_medium fg:band_light)\
 $directory\
-[](bg:#303030 fg:#3a3a3a)\
+[](bg:band_dark fg:band_medium)\
 $git_branch\
 $git_commit\
 $git_state\
 $git_status\
-[](bg:#303030 fg:#4e4e4e )\
+[](bg:band_dark fg:band_light)\
 $kubernetes\
-[](bg:#303030 fg:#4e4e4e )\
-[ ](fg:#303030 bg:none)\
+[](bg:band_dark fg:band_light)\
+[ ](fg:band_dark bg:none)\
 $golang\
 $rust\
 $cmd_duration\
@@ -33,14 +28,70 @@ $shell\
 $character
 """
 
+# ------------------------------------------------------------
+# Color palette
+# ------------------------------------------------------------
+
+[palettes.graphite]
+
+# Primary colors
+background = "#202223"
+foreground = "#C2C4C4"
+
+# Prompt background bands
+band_light = "#424749"
+band_medium = "#363A3C"
+band_dark = "#2C3032"
+
+# Normal ANSI colors (matching Kitty)
+black = "#141617"
+red = "#EB6957"
+green = "#75BE60"
+yellow = "#D7AB50"
+blue = "#489CE0"
+purple = "#9A79D8"
+cyan = "#53B8BE"
+white = "#C2C4C4"
+
+# Bright ANSI colors (matching Kitty)
+bright-black = "#657073"
+bright-red = "#F47C64"
+bright-green = "#8ACD72"
+bright-yellow = "#E8BF66"
+bright-blue = "#68AEEB"
+bright-purple = "#AD8BEA"
+bright-cyan = "#6CC8CB"
+bright-white = "#E1E3E3"
+
+# Additional accent colors
+orange = "#ED923F"
+steel = "#91A7AC"
+muted_teal = "#9CBDBE"
+
+# Semantic prompt colors
+clock = "#9CBDBE"
+directory = "#ED923F"
+git = "#53B8BE"
+warning = "#D7AB50"
+duration = "#91A7AC"
+kube = "#9A79D8"
+
+# ------------------------------------------------------------
+# Hostname
+# ------------------------------------------------------------
+
 [hostname]
 ssh_symbol = '⌨'
-format = '[$ssh_symbol](fg:#68c156) in '
+format = '[$ssh_symbol](fg:green) in '
+
+# ------------------------------------------------------------
+# Directory
+# ------------------------------------------------------------
 
 [directory]
 truncation_length = 3
 truncate_to_repo = false
-style = "bg:#3a3a3a fg:#fd8b25"
+style = "bg:band_medium fg:directory"
 format = "[ $path ]($style)"
 
 [directory.substitutions]
@@ -62,65 +113,98 @@ format = "[ $path ]($style)"
 "Developer" = "⌨"
 "developer" = "⌨"
 
+# ------------------------------------------------------------
+# Package
+# ------------------------------------------------------------
+
 [package]
 disabled = true
 
+# ------------------------------------------------------------
+# Time
+# ------------------------------------------------------------
+
 [time]
 disabled = false
-format = '[$time ](bg:#4e4e4e fg:#87afaf)'
+format = '[$time ](bg:band_light fg:clock)'
+
+# ------------------------------------------------------------
+# Container
+# ------------------------------------------------------------
 
 [container]
 disabled = true
 
+# ------------------------------------------------------------
+# Command duration
+# ------------------------------------------------------------
+
 [cmd_duration]
 min_time = 2000
 format = '\(took [$duration]($style)\) '
+style = 'bold fg:duration'
+
+# ------------------------------------------------------------
+# Kubernetes
+# ------------------------------------------------------------
 
 [kubernetes]
 disabled = false
 symbol = ' ⎈ '
 format = '[$symbol$context\($namespace\)]($style)'
-style = 'fg:#5f5fd7 bg:#303030'
+style = 'fg:kube bg:band_dark'
 contexts = [{ context_pattern = "kind-ciq-dev", context_alias = "dev" }]
+
+# ------------------------------------------------------------
+# Git
+# ------------------------------------------------------------
 
 [git_branch]
 symbol = ''
 format = '[ $symbol $branch ]($style)'
-style = 'fg:#48afb5 bg:#303030'
+style = 'fg:git bg:band_dark'
 
 [git_status]
 format = '[$all_status$ahead_behind]($style)'
-style = 'fg:#ffaf00 bg:#303030'
+style = 'fg:warning bg:band_dark'
 
 [git_state]
 disabled = true
 
 [git_commit]
 format = '[ ]($style)'
-style = 'fg:#48afb5 bg:#303030'
+style = 'fg:git bg:band_dark'
+
+# ------------------------------------------------------------
+# Programming languages
+# ------------------------------------------------------------
 
 [golang]
 symbol = ' '
-style = 'fg:#48afb5'
+style = 'fg:cyan'
 format = '[$symbol($version )]($style)'
 
 [rust]
 symbol = ' '
-style = 'fg:#fd8b25'
+style = 'fg:orange'
 format = '[$symbol($version )]($style)'
+
+# ------------------------------------------------------------
+# Custom prompt modules
+# ------------------------------------------------------------
 
 [custom.ssh_icon]
 symbol = ' ⌨ '
-format = '[$symbol](bg:#4e4e4e fg:#87afaf)'
+format = '[$symbol](bg:band_light fg:clock)'
 when = 'if [[ "$SSH_TTY" != "" && "$SUDO_USER" == "" ]]; then exit 0; fi; exit 1' # SSH_TTY is not accurately represented under sudo
 
 [custom.local_icon]
 symbol = ' ⛫ '
-format = '[$symbol](bg:#4e4e4e fg:#87afaf)'
-when = 'if [[ "$SSH_TTY" == "" && "$SUDO_USER" == "" ]]; then exit 0; fi; exit 1' # SSH_TTY is not accurately represented under sudo
+format = '[$symbol](bg:band_light fg:clock)'
+when = 'if [[ "$SSH_TTY" == "" && "$SUDO_USER" == "" ]]; then exit 0; fi; exit 1'
 
 [custom.root_icon]
 symbol = ' ☢ '
-style = ' bg:#4e4e4e fg:#fd8b25'
+style = 'bg:band_light fg:orange'
 format = "[$symbol]($style)"
 when = 'if [[ "$USER" == "root" || "$USER" == "admin" || "$USER" == "administrator" ]]; then exit 0; fi; exit 1'

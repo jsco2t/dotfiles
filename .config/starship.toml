@@ -35,13 +35,13 @@ $character
 [palettes.graphite]
 
 # Primary colors
-background = "#202223"
+background = "#1B1D1E"
 foreground = "#C2C4C4"
 
 # Prompt background bands
-band_light = "#424749"
-band_medium = "#363A3C"
-band_dark = "#2C3032"
+band_light = "#3B4042"
+band_medium = "#303436"
+band_dark = "#262A2C"
 
 # Normal ANSI colors (matching Kitty)
 black = "#141617"

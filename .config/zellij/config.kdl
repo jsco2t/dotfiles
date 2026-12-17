@@ -70,10 +70,12 @@ show_release_notes false
 // Zellij - Vim-inspired keybindings
 //
 // Leader: Ctrl+Space
+// Tooltip: Ctrl+Enter (requires enhanced keyboard reporting)
+// Full key reference: README.md in this directory
 //
 // Normal mode: Transparent terminal input
 // Tmux mode:   Leader-driven command mode
- // Resize mode: Persistent pane resizing
+// Resize mode: Persistent pane resizing
 // Move mode:   Persistent pane movement
 // Scroll mode: Vim-inspired scrollback navigation
 // ============================================================
@@ -86,7 +88,7 @@ keybinds clear-defaults=true {
     // ====================================================
     // NORMAL MODE
     //
-    // Transparent terminal input, except for the leader.
+    // Transparent terminal input, except for the leader and tooltip toggle.
     // ====================================================
 
     normal {
@@ -115,15 +117,20 @@ keybinds clear-defaults=true {
         // Cycle through panes
         bind "w" { SwitchFocus; SwitchToMode "Normal"; }
 
+        // Return to the previously focused pane
+        bind ";" { FocusLastPane; SwitchToMode "Normal"; }
+
         // ------------------------------------------------
         // Pane creation
         // ------------------------------------------------
 
         // Horizontal split
         bind "s" { NewPane "Down"; SwitchToMode "Normal"; }
-
+        bind "-" { NewPane "Down"; SwitchToMode "Normal"; }
+        
         // Vertical split
         bind "v" { NewPane "Right"; SwitchToMode "Normal"; }
+        bind "|" { NewPane "Right"; SwitchToMode "Normal"; }
 
         // Stacked pane
         bind "Shift s" { NewPane "stacked"; SwitchToMode "Normal"; }
@@ -143,6 +150,12 @@ keybinds clear-defaults=true {
 
         // Break focused pane into a new tab
         bind "b" { BreakPane; SwitchToMode "Normal"; }
+
+        // Rename focused pane
+        bind "." {
+            SwitchToMode "RenamePane";
+            PaneNameInput 0;
+        }
 
         // ------------------------------------------------
         // Floating panes
@@ -184,6 +197,10 @@ keybinds clear-defaults=true {
         // Reorder tabs
         bind "Shift h" { MoveTab "Left"; SwitchToMode "Normal"; }
         bind "Shift l" { MoveTab "Right"; SwitchToMode "Normal"; }
+
+        // Cycle pane arrangements, preserving the compact top bar
+        bind "Space" { NextSwapLayout; SwitchToMode "Normal"; }
+        bind "Shift Space" { PreviousSwapLayout; SwitchToMode "Normal"; }
 
         // Rename current tab
         bind "," {
@@ -234,6 +251,12 @@ keybinds clear-defaults=true {
         // Detach, leaving applications running
         bind "d" { SwitchToMode "Normal"; Detach; }
 
+        // Rename current session
+        bind "Shift r" {
+            SwitchToMode "RenameSession";
+            SessionNameInput 0;
+        }
+
         // Quit session
         bind "q" { Quit; }
 
@@ -266,7 +289,7 @@ keybinds clear-defaults=true {
         bind "+" "=" { Resize "Increase"; }
         bind "-"     { Resize "Decrease"; }
 
-        bind "Esc" "Enter" "Ctrl Space" {
+        bind "Esc" "Enter" "Ctrl c" "Ctrl Space" {
             SwitchToMode "Normal";
         }
     }
@@ -281,7 +304,7 @@ keybinds clear-defaults=true {
         bind "k" "Up"    { MovePane "Up"; }
         bind "l" "Right" { MovePane "Right"; }
 
-        bind "Esc" "Enter" "Ctrl Space" {
+        bind "Esc" "Enter" "Ctrl c" "Ctrl Space" {
             SwitchToMode "Normal";
         }
     }
@@ -303,6 +326,15 @@ keybinds clear-defaults=true {
         bind "g"       { ScrollToTop; }
         bind "Shift g" { ScrollToBottom; }
 
+        // Command navigation/copy requires OSC 133 shell integration
+        bind "[" { ScrollToPreviousPrompt; }
+        bind "]" { ScrollToNextPrompt; }
+        bind "y" {
+            CopyLastCommandOutput;
+            ScrollToBottom;
+            SwitchToMode "Normal";
+        }
+
         bind "/" {
             SwitchToMode "EnterSearch";
             SearchInput 0;
@@ -313,7 +345,7 @@ keybinds clear-defaults=true {
             SwitchToMode "Normal";
         }
 
-        bind "q" "Esc" "Enter" "Ctrl Space" {
+        bind "q" "Esc" "Enter" "Ctrl c" "Ctrl Space" {
             ScrollToBottom;
             SwitchToMode "Normal";
         }
@@ -331,6 +363,11 @@ keybinds clear-defaults=true {
         bind "Esc" "Ctrl Space" {
             SwitchToMode "Scroll";
         }
+
+        bind "Ctrl c" {
+            ScrollToBottom;
+            SwitchToMode "Normal";
+        }
     }
 
     // ====================================================
@@ -341,11 +378,25 @@ keybinds clear-defaults=true {
         bind "n"       { Search "down"; }
         bind "Shift n" { Search "up"; }
 
+        bind "c" { SearchToggleOption "CaseSensitivity"; }
+        bind "w" { SearchToggleOption "Wrap"; }
+        bind "o" { SearchToggleOption "WholeWord"; }
+
         bind "j" "Down" { ScrollDown; }
         bind "k" "Up"   { ScrollUp; }
 
         bind "Ctrl d" { HalfPageScrollDown; }
         bind "Ctrl u" { HalfPageScrollUp; }
+
+        bind "Ctrl f" "PageDown" { PageScrollDown; }
+        bind "Ctrl b" "PageUp"   { PageScrollUp; }
+
+        bind "g"       { ScrollToTop; }
+        bind "Shift g" { ScrollToBottom; }
+
+        // Requires OSC 133 shell integration
+        bind "[" { ScrollToPreviousPrompt; }
+        bind "]" { ScrollToNextPrompt; }
 
         bind "/" {
             SwitchToMode "EnterSearch";
@@ -356,7 +407,7 @@ keybinds clear-defaults=true {
             SwitchToMode "Scroll";
         }
 
-        bind "q" "Ctrl Space" {
+        bind "q" "Ctrl c" "Ctrl Space" {
             ScrollToBottom;
             SwitchToMode "Normal";
         }
@@ -371,9 +422,49 @@ keybinds clear-defaults=true {
             SwitchToMode "Normal";
         }
 
-        bind "Esc" {
+        bind "Esc" "Ctrl c" {
             UndoRenameTab;
             SwitchToMode "Normal";
+        }
+    }
+
+    // ====================================================
+    // RENAME PANE / SESSION MODES
+    // ====================================================
+
+    renamepane {
+        bind "Enter" {
+            SwitchToMode "Normal";
+        }
+
+        bind "Esc" "Ctrl c" {
+            UndoRenamePane;
+            SwitchToMode "Normal";
+        }
+    }
+
+    renamesession {
+        bind "Enter" {
+            SwitchToMode "Normal";
+        }
+
+        bind "Esc" "Ctrl c" {
+            UndoRenameSession;
+            SwitchToMode "Normal";
+        }
+    }
+
+    // ====================================================
+    // GLOBAL KEYBINDINGS
+    // ====================================================
+
+    shared {
+        bind "Ctrl Enter" {
+            MessagePlugin "compact-bar" {
+                name "toggle_tooltip"
+                tooltip "Ctrl Enter"
+                payload "1"
+            }
         }
     }
 }
@@ -396,6 +487,9 @@ on_quit "ask_quit"
 // On versions that support this option.
 scroll_mode_sync false
 
+// Distinguish Ctrl+Enter and Shift+Space from their unmodified keys.
+support_kitty_keyboard_protocol true
+
 simplified_ui true
 
 // Plugins
@@ -410,7 +504,7 @@ plugins {
         role "compact-bar"
         hide_zellij true
         mode_indicator true
-        tooltip "Ctrl ]"
+        tooltip "Ctrl Enter"
         contextual_help true
         contextual_help_delay_ms 0
     }

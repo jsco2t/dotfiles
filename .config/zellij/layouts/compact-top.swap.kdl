@@ -1,0 +1,29 @@
+// Every arrangement keeps the compact bar above the terminal panes.
+tab_template name="compact" {
+    pane size=1 borderless=true {
+        plugin location="compact-bar"
+    }
+    children
+}
+
+swap_tiled_layout name="columns" {
+    compact {
+        pane split_direction="vertical" { children; }
+    }
+}
+
+swap_tiled_layout name="rows" {
+    compact {
+        pane split_direction="horizontal" { children; }
+    }
+}
+
+swap_tiled_layout name="main-and-stack" {
+    // Three terminal panes plus the compact bar.
+    compact min_panes=4 {
+        pane split_direction="vertical" {
+            pane size="60%"
+            pane stacked=true { children; }
+        }
+    }
+}

@@ -126,9 +126,11 @@ keybinds clear-defaults=true {
 
         // Horizontal split
         bind "s" { NewPane "Down"; SwitchToMode "Normal"; }
-
+        bind "-" { NewPane "Down"; SwitchToMode "Normal"; }
+        
         // Vertical split
         bind "v" { NewPane "Right"; SwitchToMode "Normal"; }
+        bind "|" { NewPane "Right"; SwitchToMode "Normal"; }
 
         // Stacked pane
         bind "Shift s" { NewPane "stacked"; SwitchToMode "Normal"; }

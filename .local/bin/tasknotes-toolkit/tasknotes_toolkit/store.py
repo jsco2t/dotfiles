@@ -162,6 +162,22 @@ class TaskStore:
         result.sort(key=lambda task: (task.fields.get("title", "").casefold(), task.path))
         return result if limit is None else result[:limit]
 
+    def projects(self, include_archived=False):
+        """List project references in task notes, counting each task once per project."""
+        counts = {}
+        for task in self.list(include_archived=include_archived):
+            values = task.fields.get("projects")
+            if values is None:
+                values = []
+            if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+                raise TaskError("Cannot list projects from malformed projects in " + task.path + ".",
+                                "validation_failed")
+            names = {reference(value) for value in values}
+            for name in names - {""}:
+                counts[name] = counts.get(name, 0) + 1
+        return [dict(project=name, task_count=counts[name])
+                for name in sorted(counts, key=lambda name: (name.casefold(), name))]
+
     def ready(self, project=None, limit=1, today=None, repository=None, work_type=None):
         if type(limit) is not int or limit <= 0:
             raise TaskError("Limit must be a positive integer.", "invalid_limit")

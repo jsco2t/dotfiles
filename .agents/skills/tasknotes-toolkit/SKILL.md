@@ -1,22 +1,55 @@
 ---
 name: tasknotes-toolkit
-description: Manage a local multi-project backlog of TaskNotes-compatible Markdown task notes, or work on a requested number of ready tasks, using the standard-library tntk toolkit. Requires the task directory; works with Codex or OpenCode without Obsidian or a server.
+description: Entry point to the local tntk toolkit and task helper skills for TaskNotes Markdown backlogs. Route routine task operations to focused helpers, or deliver a requested number of ready tasks. Requires the task notes directory.
 ---
 
 # TaskNotes toolkit
 
-Use the user's **task directory** as the only required input. Work from their request:
-create or refine a backlog, inspect it, update specific tasks, or deliver N ready tasks.
-If only the directory is supplied, show its backlog without starting work. Never infer
-another collection from the current repository. Descriptions must remain useful to the
-human who reads and edits the same Markdown tasks.
+## Inputs and helper routing
+
+| Input | Type | Required/default | Meaning |
+| --- | --- | --- | --- |
+| `task_directory` | directory path | Yes; first parameter | Folder containing TaskNotes Markdown files. |
+| `request` | string | No; list backlog | Requested operation or bounded delivery request. |
+| `count` | positive integer | Required when delivering tasks | Number of ready tasks to deliver. |
+
+Ask interactively for missing required inputs and wait for answers. Accept positional
+values in the order above or named inputs. Never infer the collection from the current
+repository or a code repository field. If only the directory is supplied, list the backlog
+without starting work. Descriptions must remain useful to the human editing the same notes.
+
+For routine operations, read the matching helper and forward already supplied inputs.
+Each helper declares its own required and optional inputs, always with the task notes
+directory first. Read [the shared helper contract](references/helper-workflows.md) for
+input binding, interactive prompts, launcher selection, revisions and ownership.
+
+| Activity | Helper |
+| --- | --- |
+| Create a task | [new-task](../new-task/SKILL.md) |
+| Edit fields or description | [update-task](../update-task/SKILL.md) |
+| Change to a configured status | [change-task-status](../change-task-status/SKILL.md) |
+| Find by ID, path or text | [find-task](../find-task/SKILL.md) |
+| List/filter tasks | [list-tasks](../list-tasks/SKILL.md) |
+| List existing task note projects | [list-tasknote-projects](../list-tasknote-projects/SKILL.md) |
+| Select ready tasks without claiming | [find-ready-tasks](../find-ready-tasks/SKILL.md) |
+| Mark active and claim | [start-task](../start-task/SKILL.md) |
+| Record successful completion | [complete-task](../complete-task/SKILL.md) |
+| Close with explicit complete/cancel resolution | [close-task](../close-task/SKILL.md) |
+| Return to the unfinished backlog | [reopen-task](../reopen-task/SKILL.md) |
+| Release a claim/recover abandoned work | [release-task](../release-task/SKILL.md) |
+| Append progress, outcome or blockers | [add-task-note](../add-task-note/SKILL.md) |
+| Hide/show an archived note | [archive-task](../archive-task/SKILL.md), [unarchive-task](../unarchive-task/SKILL.md) |
+| Delete a selected note | [remove-task](../remove-task/SKILL.md) |
+
+Use the delivery workflow below when asked to implement tasks too. Starting, completing
+or listing notes alone does not request implementation.
 
 ## Locate and inspect
 
-Use `tntk` from PATH. If unavailable, use `python3 "<dotfiles-root>/.local/bin/tntk"`.
+When working in this source checkout, use `python3 "<dotfiles-root>/.local/bin/tntk"`.
 In the standard `.agents/skills/tasknotes-toolkit` layout, the dotfiles root is three
-directories above this skill directory. After deployment, the usual fallback is
-`python3 "$HOME/.local/bin/tntk"`. Check `--help`; no installation or global settings
+directories above this skill directory. After deployment, use a verified `tntk` from PATH
+or `python3 "$HOME/.local/bin/tntk"`. Check `--help`; no installation or global settings
 change is needed. Keep the launcher with its adjacent `tasknotes-toolkit` package.
 
 Here `tntk` means that verified launcher. Quote the directory and human text. Global
@@ -24,6 +57,7 @@ flags go before the subcommand:
 
 ```sh
 tntk "<tasks-directory>" --format json config
+tntk "<tasks-directory>" --format json projects
 tntk "<tasks-directory>" --format json list --project "Alpha"
 tntk "<tasks-directory>" --format json next --project "Alpha" --limit 3
 tntk "<tasks-directory>" --format json next --repository "https://github.com/example/portal" --work-type bug --limit 3
@@ -39,8 +73,9 @@ The toolkit README beside its package documents the full CLI and Python API.
 
 ## Create or refine a backlog
 
-Make each task a coherent piece of work with an observable result. Use `projects` to keep
-several projects in the same directory. Plain names and quoted wikilinks work; repeat
+Make each task a coherent piece of work with an observable result. The `projects` field
+keeps several projects in one directory; the `projects` command lists their references
+and task counts. Plain names and quoted wikilinks work; repeat
 `--project` for several projects. Optional `.tasknotes-toolkit.json` settings provide
 mappings/statuses; the path alone works with defaults. Inspect settings rather than
 silently changing them.

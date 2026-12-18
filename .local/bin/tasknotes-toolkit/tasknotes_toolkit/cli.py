@@ -31,6 +31,8 @@ def parser():
             command.add_argument("--search")
             command.add_argument("--include-archived", action="store_true")
             command.add_argument("--claimed-by", help="Show tasks owned by this session/run.")
+    projects = commands.add_parser("projects", help="List projects referenced by task notes, with task counts.")
+    projects.add_argument("--include-archived", action="store_true", help="Include projects and counts from archived tasks.")
     create = commands.add_parser("create", help="Create a task with a readable Markdown description.")
     create.add_argument("title")
     description_options(create, required=True)
@@ -142,6 +144,8 @@ def text_output(data):
             + "   " + task.id + " · " + task.path
             for i, task in enumerate(data, 1)
         )
+    if isinstance(data, list) and data and all(isinstance(item, dict) and "project" in item and "task_count" in item for item in data):
+        return "\n".join(item["project"] + " · " + str(item["task_count"]) + " task(s)" for item in data)
     return json.dumps(serializable(data), indent=2, ensure_ascii=False)
 
 
@@ -182,6 +186,8 @@ def main(argv=None):
                               repository=args.repository, work_type=args.work_type, claimed_by=args.claimed_by)
         elif operation == "next":
             data = store.ready(project=args.project, limit=args.limit, repository=args.repository, work_type=args.work_type)
+        elif operation == "projects":
+            data = store.projects(include_archived=args.include_archived)
         elif operation == "edit":
             updates = fields(args.set)
             updates.update(metadata_values(args))
@@ -224,7 +230,8 @@ def main(argv=None):
             print(json.dumps(dict(schema_version=1, ok=True, operation=operation, dry_run=args.dry_run,
                                   data=serializable(data)), ensure_ascii=False))
         else:
-            print(("Preview only; nothing was written.\n\n" if args.dry_run else "") + text_output(data))
+            output = "No task note projects found." if operation == "projects" and not data else text_output(data)
+            print(("Preview only; nothing was written.\n\n" if args.dry_run else "") + output)
         return 0
     except (TaskError, OSError, UnicodeError, FrontmatterError) as exc:
         code = exc.code if isinstance(exc, TaskError) else "io_error"

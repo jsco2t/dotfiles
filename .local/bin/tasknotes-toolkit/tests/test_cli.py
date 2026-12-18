@@ -81,6 +81,32 @@ class CliTests(unittest.TestCase):
                 response = self.run_cli("create", "Original", "--description", "Keep the original task clear.", "--set", field, ok=False)
                 self.assertEqual(response["error"]["code"], "usage")
 
+    def test_projects_json_human_and_archived_scope(self):
+        self.create()
+        archived = self.create("Old project work", "[[Old project]]")
+        self.run_cli("archive", archived["id"])
+        result = self.run_cli("projects")
+        self.assertEqual(result["operation"], "projects")
+        self.assertEqual(result["data"], [dict(project="Alpha", task_count=1)])
+        self.assertEqual(self.run_cli("projects", "--include-archived")["data"], [
+            dict(project="Alpha", task_count=1), dict(project="Old project", task_count=1)])
+        self.assertIn("Alpha · 1 task(s)", self.run_cli("projects", human=True))
+        self.assertIn("projects", self.run_cli("--help", human=True))
+
+    def test_projects_empty_collection_reads_are_read_only(self):
+        self.assertEqual(self.run_cli("projects")["data"], [])
+        self.assertIn("No task note projects found.", self.run_cli("projects", human=True))
+        self.assertFalse(self.root.exists())
+
+    def test_projects_invalid_membership_is_a_structured_error(self):
+        task = self.create()
+        path = self.root / task["path"]
+        path.write_text(path.read_text().replace('projects:\n  - "[[Alpha]]"', 'projects: [42]'))
+        before = path.read_bytes()
+        result = self.run_cli("projects", ok=False)
+        self.assertEqual(result["error"]["code"], "validation_failed")
+        self.assertEqual(path.read_bytes(), before)
+
 
 if __name__ == "__main__":
     unittest.main()

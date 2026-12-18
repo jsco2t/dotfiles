@@ -71,6 +71,46 @@ class StoreTests(unittest.TestCase):
         with self.assertRaises(TaskError):
             self.store.edit(second.id, {"blockedBy": [dict(uid=second.id, reltype="FINISHTOSTART")]})
 
+    def test_projects_normalize_memberships_count_tasks_and_respect_archives(self):
+        self.create("Multiple memberships", projects=["Alpha", "[[Alpha#Overview|Alias]]", "[[Beta Project]]"])
+        self.create("Completed", projects=["[[Alpha.md]]"], status="done")
+        self.create("Cancelled", projects=["[Beta](Beta%20Project.md#Overview)"], status="cancelled")
+        self.create("No project")
+        archived = self.create("Archived", projects=["[[Alpha]]", "Only archived"])
+        self.store.archive(archived.id)
+        (self.root / "Project document.md").write_text("---\nprojects: [Not a task]\n---\nA project document.\n")
+        before = {path: path.read_bytes() for path in self.root.rglob("*") if path.is_file()}
+        self.assertEqual(self.store.projects(), [
+            dict(project="Alpha", task_count=2), dict(project="Beta Project", task_count=2)])
+        self.assertEqual(self.store.projects(include_archived=True), [
+            dict(project="Alpha", task_count=3), dict(project="Beta Project", task_count=2),
+            dict(project="Only archived", task_count=1)])
+        self.assertEqual(before, {path: path.read_bytes() for path in self.root.rglob("*") if path.is_file()})
+
+    def test_projects_empty_reads_do_not_create_a_collection(self):
+        self.assertEqual(self.store.projects(), [])
+        self.assertFalse(self.root.exists())
+
+    def test_projects_use_mappings_and_preserve_case_sensitive_project_identity(self):
+        store = TaskStore(self.root, config={"fieldMapping": {"projects": "groups"}})
+        store.create("Task", DESCRIPTION, projects=["zeta", "alpha", "Alpha"])
+        self.assertEqual(store.projects(), [dict(project=name, task_count=1) for name in ("Alpha", "alpha", "zeta")])
+        for project in ("Alpha", "alpha"):
+            self.assertEqual(len(store.list(project=project)), 1)
+
+    def test_projects_report_invalid_memberships_without_writes(self):
+        task = self.create(projects=["Alpha"])
+        path = self.root / task.path
+        original = path.read_text()
+        for value in ('"Alpha"', '[42]', 'false', '0'):
+            with self.subTest(value=value):
+                path.write_text(original.replace('projects:\n  - "Alpha"', 'projects: ' + value))
+                before = path.read_bytes()
+                with self.assertRaises(TaskError) as caught:
+                    self.store.projects()
+                self.assertEqual(caught.exception.code, "validation_failed")
+                self.assertEqual(path.read_bytes(), before)
+
     def test_revision_conflicts_do_not_overwrite_human_edits(self):
         task = self.create()
         path = self.root / task.path

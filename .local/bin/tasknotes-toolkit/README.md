@@ -32,6 +32,22 @@ It uses standard name/description frontmatter and no agent-specific tools. OpenC
 [skill discovery](https://opencode.ai/docs/skills/) includes `.agents/skills` and
 `~/.agents/skills`; the existing dotfiles skill location can therefore serve both agents.
 
+The entrypoint routes routine work to focused helpers in the same skills directory:
+`new-task`, `update-task`, `change-task-status`, `find-task`, `list-tasks`,
+`list-tasknote-projects`, `find-ready-tasks`, `start-task`, `complete-task`, `close-task`,
+`reopen-task`, `release-task`, `add-task-note`, `archive-task`, `unarchive-task`, and
+`remove-task`. Each helper defines typed inputs with the task notes directory first and
+asks interactively for missing required values. For example:
+
+```text
+$new-task "/path/to/tasks" title="Repair the login link" description="Repair the broken link so users can sign in. Verify the destination."
+$list-tasknote-projects "/path/to/tasks" include_archived=true
+```
+
+These are skill invocation inputs; the CLI retains its directory-first subcommands.
+Closing a task requires an explicit complete/cancel resolution; completing requires
+result/verification evidence. Helpers operate on notes unless implementation is also requested.
+
 ## Create tasks a human can understand
 
 Start the description with the intended result and why it matters. Then explain the
@@ -107,10 +123,21 @@ Descriptions, acceptance and evidence remain in the readable Markdown body.
 tntk /path/to/tasks list --project 'Customer Portal'
 tntk /path/to/tasks list --status in-progress
 tntk /path/to/tasks list --search 'session token'
+tntk /path/to/tasks projects
+tntk /path/to/tasks projects --include-archived
 tntk /path/to/tasks --format json next --project 'Customer Portal' --limit 3
 tntk /path/to/tasks show TASK_ID
 tntk /path/to/tasks show 'Keep user sessions during retries.md' --raw
 ```
+
+`projects` lists unique project references with task counts. Plain names and wikilinks
+are normalized using the same rules as `list --project` (including aliases/fragments),
+with one count per task/project pair. Results sort by case-insensitive project name;
+name matching remains case-sensitive, like the task filter. Completed and cancelled tasks
+count; archived tasks are excluded unless `--include-archived` is supplied. Tasks without
+projects and ordinary project notes add no entries. This discovers references from tasks,
+not a separate project registry. JSON `data` is an array of
+`{"project": "Alpha", "task_count": 3}` objects. Reads do not create a directory or lock file.
 
 `show` includes the entire description; JSON records are never silently truncated. `next`
 is read-only. It selects unarchived tasks in the configured default backlog status (or
@@ -254,7 +281,7 @@ task = store.complete(task.id, note="The new regression and existing session tes
 print(task.to_dict())
 ```
 
-The public API includes `create`, `get`, `list`, `ready`, `edit`, `start`, `complete`,
+The public API includes `create`, `get`, `list`, `projects`, `ready`, `edit`, `start`, `complete`,
 `reopen`, `release`, `archive`, `add_note`, `delete` and `validate`. `Task` exposes `id`, `path`,
 `revision`, `fields`, `description`, `custom_fields` and `raw_markdown`. `TaskError`
 contains a machine-readable `code` and optional `details`. Library mutations accept
@@ -262,6 +289,7 @@ contains a machine-readable `code` and optional `details`. Library mutations acc
 Use `repository`, `workingDirectory`, `workType` and `sourceRefs` as keyword metadata on
 create or in the edit update dictionary. `list`/`ready` accept `repository` and `work_type`
 filters; `list` also accepts `claimed_by`. `release(force=True)` requires `expected_revision`.
+`projects(include_archived=False)` returns normalized project names and per-project task counts.
 
 ## Compatibility and data integrity
 

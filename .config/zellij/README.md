@@ -4,8 +4,15 @@ This configuration targets Zellij 0.47.0. **Leader** means press **Ctrl+Space**,
 release it, then press the listed key. Uppercase letters mean Shift plus the
 letter. Commands return to terminal input unless they enter a persistent mode.
 
-**Ctrl+Enter** toggles the help tooltip directly in every mode. **Ctrl+]** passes
-through to the application, including Vim's jump-to-tag command.
+**Ctrl+Shift+Space** toggles the help tooltip directly in every mode.
+**Ctrl+Enter** passes through to the application for coding-agent newlines.
+**Ctrl+]** also passes through, including Vim's jump-to-tag command.
+
+The sidebar replaces the visible horizontal bars. Entering leader (Tmux) mode
+automatically opens the which-key-style popup; returning to normal mode closes
+it. The local `sidebar.kdl` layout retains a hidden compact-bar pane because the
+contextual-help implementation requires one per tab. `bars_hidden_on_start`
+removes it from view and reclaims its row; the sidebar stays visible.
 
 ## Leader commands
 
@@ -76,19 +83,19 @@ returns to scroll mode without moving the viewport.
 
 ## Pane arrangements
 
-`compact-top.swap.kdl` provides **columns**, **rows**, and **main-and-stack**.
-Every arrangement retains the one-line compact bar at the top. Main-and-stack
+`sidebar.swap.kdl` provides **columns**, **rows**, and **main-and-stack**.
+Every arrangement retains the sidebar and hidden help provider. Main-and-stack
 requires at least three terminal panes: a main pane on the left and a stack on
 the right. Cycle arrangements with Leader then `Space` or `Shift+Space`.
 
 ## Terminal and SSH setup
 
 Zellij enables the Kitty keyboard protocol so modified keys such as
-`Ctrl+Enter` and `Shift+Space` can be distinguished. The repository's Kitty
-config also explicitly sends `Ctrl+Enter` as `CSI 13;5u`, including over SSH
+`Ctrl+Shift+Space` and `Shift+Space` can be distinguished. The repository's Kitty
+config also explicitly sends `Ctrl+Shift+Space` as `CSI 32;6u`, including over SSH
 when protocol negotiation has not occurred. Reload Kitty's configuration after
 updating it. Other terminals must support equivalent modified-key reporting;
-legacy terminals can send these keys as plain Enter or Space.
+legacy terminals can send these keys as plain Space.
 
 Prompt navigation and copying the last command's output require the shell
 **inside the pane** to emit OSC 133 (or compatible OSC 633) command markers.
@@ -109,7 +116,7 @@ still work.
 
 Zellij reloads keybinding changes from its loaded config. Start a new session
 to pick up plugin alias settings and the swap layouts, and reload Kitty's
-configuration for the explicit Ctrl+Enter mapping. Existing tabs in existing
+configuration for the explicit Ctrl+Shift+Space mapping. Existing tabs in existing
 sessions may retain their previous layout definitions.
 
 From the repository root, validate the config with:

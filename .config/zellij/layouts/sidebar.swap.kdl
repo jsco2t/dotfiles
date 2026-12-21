@@ -1,26 +1,31 @@
-// Every arrangement keeps the compact bar above the terminal panes.
-tab_template name="compact" {
+// Every arrangement keeps the sidebar and the hidden contextual-help provider.
+tab_template name="sidebar-ui" {
     pane size=1 borderless=true {
         plugin location="compact-bar"
     }
-    children
+    pane split_direction="vertical" {
+        pane size=22 borderless=true {
+            plugin location="sidebar"
+        }
+        children
+    }
 }
 
 swap_tiled_layout name="columns" {
-    compact {
+    sidebar-ui {
         pane split_direction="vertical" { children; }
     }
 }
 
 swap_tiled_layout name="rows" {
-    compact {
+    sidebar-ui {
         pane split_direction="horizontal" { children; }
     }
 }
 
 swap_tiled_layout name="main-and-stack" {
-    // Three terminal panes plus the compact bar.
-    compact min_panes=4 {
+    // Three terminal panes plus the sidebar and hidden compact bar.
+    sidebar-ui min_panes=5 {
         pane split_direction="vertical" {
             pane size="60%"
             pane stacked=true { children; }

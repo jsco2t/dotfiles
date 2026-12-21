@@ -1,7 +1,11 @@
 // THEME/UI
 // ==================================================
 theme "graphite-dark"
-default_layout "compact-top"
+default_layout "sidebar"
+// The hidden compact-bar pane supplies contextual help without reserving a row.
+bars_hidden_on_start "compact-bar"
+hidden_bars_notification false
+window_title_hostname true
 
 session_indicator true
 
@@ -70,7 +74,7 @@ show_release_notes false
 // Zellij - Vim-inspired keybindings
 //
 // Leader: Ctrl+Space
-// Tooltip: Ctrl+Enter (requires enhanced keyboard reporting)
+// Tooltip: Ctrl+Shift+Space (requires enhanced keyboard reporting)
 // Full key reference: README.md in this directory
 //
 // Normal mode: Transparent terminal input
@@ -198,7 +202,7 @@ keybinds clear-defaults=true {
         bind "Shift h" { MoveTab "Left"; SwitchToMode "Normal"; }
         bind "Shift l" { MoveTab "Right"; SwitchToMode "Normal"; }
 
-        // Cycle pane arrangements, preserving the compact top bar
+        // Cycle pane arrangements, preserving the sidebar and contextual help
         bind "Space" { NextSwapLayout; SwitchToMode "Normal"; }
         bind "Shift Space" { PreviousSwapLayout; SwitchToMode "Normal"; }
 
@@ -459,11 +463,9 @@ keybinds clear-defaults=true {
     // ====================================================
 
     shared {
-        bind "Ctrl Enter" {
+        bind "Ctrl Shift Space" {
             MessagePlugin "compact-bar" {
-                name "toggle_tooltip"
-                tooltip "Ctrl Enter"
-                payload "1"
+                name "contextual_help_toggle"
             }
         }
     }
@@ -487,7 +489,7 @@ on_quit "ask_quit"
 // On versions that support this option.
 scroll_mode_sync false
 
-// Distinguish Ctrl+Enter and Shift+Space from their unmodified keys.
+// Distinguish Ctrl+Shift+Space and Shift+Space from unmodified Space.
 support_kitty_keyboard_protocol true
 
 simplified_ui true
@@ -495,6 +497,10 @@ simplified_ui true
 // Plugins
 // ==================================================
 plugins {
+    sidebar location="zellij:bars" {
+        role "sidebar"
+        auto_collapse_below "80"
+    }
     tab-bar location="zellij:bars" {
         role "tab-bar"
         hide_zellij true
@@ -504,7 +510,7 @@ plugins {
         role "compact-bar"
         hide_zellij true
         mode_indicator true
-        tooltip "Ctrl Enter"
+        tooltip "Ctrl Shift Space"
         contextual_help true
         contextual_help_delay_ms 0
     }

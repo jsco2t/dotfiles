@@ -1,0 +1,17 @@
+layout {
+    default_tab_template {
+        // Hidden by bars_hidden_on_start; required by contextual help.
+        pane size=1 borderless=true {
+            plugin location="compact-bar"
+        }
+        pane split_direction="vertical" {
+            pane size=22 borderless=true {
+                plugin location="sidebar"
+            }
+            children
+        }
+    }
+    tab {
+        pane focus=true
+    }
+}

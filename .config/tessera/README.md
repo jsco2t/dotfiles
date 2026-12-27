@@ -1,6 +1,6 @@
-# Zellij keyboard reference
+# Tessera keyboard reference
 
-This configuration targets Zellij 0.47.0. **Leader** means press **Ctrl+Space**,
+This configuration targets Tessera 0.1.0. **Leader** means press **Ctrl+Space**,
 release it, then press the listed key. Uppercase letters mean Shift plus the
 letter. Commands return to terminal input unless they enter a persistent mode.
 
@@ -8,11 +8,11 @@ letter. Commands return to terminal input unless they enter a persistent mode.
 **Ctrl+Enter** passes through to the application for coding-agent newlines.
 **Ctrl+]** also passes through, including Vim's jump-to-tag command.
 
-The sidebar replaces the visible horizontal bars. Entering leader (Tmux) mode
-automatically opens the which-key-style popup; returning to normal mode closes
-it. The local `sidebar.kdl` layout retains a hidden compact-bar pane because the
-contextual-help implementation requires one per tab. `bars_hidden_on_start`
-removes it from view and reclaims its row; the sidebar stays visible.
+The sidebar supplies contextual help. Entering leader mode opens the command
+list, and returning to normal mode closes it. To try the bundled top tab bar,
+start a session with `--new-session-with-layout tab-bar` or
+`--new-session-with-layout tab-bar-simple`. All three layouts use the same
+keybindings.
 
 ## Leader commands
 
@@ -39,7 +39,10 @@ removes it from view and reclaims its row; the sidebar stays visible.
 | `[` | Enter scroll mode |
 | `/` | Enter search text |
 | `e` | Open scrollback in `$EDITOR` (currently `hx` in the shell configs) |
-| `o` | Open/focus session manager |
+| `o` | Open or focus the session navigator |
+| `i` | Open or close session Status |
+| `Alt+b` | Toggle the interface bar |
+| `Alt+c` | Open the configuration editor |
 | `R` | Rename current session |
 | `d` | Detach, leaving applications running |
 | `q` | Open the quit confirmation |
@@ -84,13 +87,13 @@ returns to scroll mode without moving the viewport.
 ## Pane arrangements
 
 `sidebar.swap.kdl` provides **columns**, **rows**, and **main-and-stack**.
-Every arrangement retains the sidebar and hidden help provider. Main-and-stack
+Every arrangement retains the sidebar and its contextual help. Main-and-stack
 requires at least three terminal panes: a main pane on the left and a stack on
 the right. Cycle arrangements with Leader then `Space` or `Shift+Space`.
 
 ## Terminal and SSH setup
 
-Zellij enables the Kitty keyboard protocol so modified keys such as
+Tessera enables the Kitty keyboard protocol so modified keys such as
 `Ctrl+Shift+Space` and `Shift+Space` can be distinguished. The repository's Kitty
 config also explicitly sends `Ctrl+Shift+Space` as `CSI 32;6u`, including over SSH
 when protocol negotiation has not occurred. Reload Kitty's configuration after
@@ -103,7 +106,7 @@ The tracked Bash/Zsh configuration does not install those hooks. Kitty's shell
 integration emits compatible markers; for remote hosts, use `kitten ssh host`
 or install its shell integration scripts on that host following the
 [Kitty shell integration instructions](https://sw.kovidgoyal.net/kitty/shell-integration/).
-Launching Zellij from an integrated shell alone does not ensure newly created
+Launching Tessera from an integrated shell alone does not ensure newly created
 pane shells have integration. See also
 [Zellij's shell integration guide](https://zellij.dev/documentation/shell-integration.html).
 
@@ -114,19 +117,22 @@ still work.
 
 ## Applying and checking changes
 
-Zellij reloads keybinding changes from its loaded config. Start a new session
+Tessera reloads keybinding changes from its loaded config. Start a new session
 to pick up plugin alias settings and the swap layouts, and reload Kitty's
 configuration for the explicit Ctrl+Shift+Space mapping. Existing tabs in existing
 sessions may retain their previous layout definitions.
 
-From the repository root, validate the config with:
+Tessera reads `~/.config/tessera/config.kdl` by default. The `zj` shortcut
+attaches to or creates a Tessera session named `dev` unless you supply a name.
+
+Run the validation command from the repository root.
 
 ```sh
-zellij --config .config/zellij/config.kdl --config-dir .config/zellij setup --check
+tessera --config-dir "$PWD/.config/tessera" setup --check
 ```
 
-For a fresh session using this checkout directly:
+The same directory option starts a fresh session from this checkout.
 
 ```sh
-zellij --config-dir "$PWD/.config/zellij" --session keyboard-check
+tessera --config-dir "$PWD/.config/tessera" --session keyboard-check
 ```

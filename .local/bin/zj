@@ -7,4 +7,4 @@ fi
 
 session_name=${1:-dev}
 
-exec zellij attach --create "$session_name"
+exec tessera attach --create "$session_name"

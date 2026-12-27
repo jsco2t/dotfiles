@@ -1,8 +1,5 @@
-// Every arrangement keeps the sidebar and the hidden contextual-help provider.
+// Every arrangement keeps the sidebar and its contextual help.
 tab_template name="sidebar-ui" {
-    pane size=1 borderless=true {
-        plugin location="compact-bar"
-    }
     pane split_direction="vertical" {
         pane size=22 borderless=true {
             plugin location="sidebar"
@@ -24,8 +21,8 @@ swap_tiled_layout name="rows" {
 }
 
 swap_tiled_layout name="main-and-stack" {
-    // Three terminal panes plus the sidebar and hidden compact bar.
-    sidebar-ui min_panes=5 {
+    // Three terminal panes plus the sidebar.
+    sidebar-ui min_panes=4 {
         pane split_direction="vertical" {
             pane size="60%"
             pane stacked=true { children; }

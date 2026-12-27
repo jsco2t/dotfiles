@@ -2,8 +2,8 @@
 
 linux/macos environment files
 
-Zellij's Vim-inspired bindings are documented in the
-[Zellij keyboard reference](.config/zellij/README.md).
+Tessera's Ctrl+Space bindings are documented in the
+[Tessera keyboard reference](.config/tessera/README.md).
 
 ## Overview
 

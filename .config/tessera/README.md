@@ -40,7 +40,7 @@ keybindings.
 | `/` | Enter search text |
 | `e` | Open scrollback in `$EDITOR` (currently `hx` in the shell configs) |
 | `o` | Open or focus the session navigator |
-| `i` | Open or close session Status |
+| `i` | Toggle the session manager |
 | `Alt+b` | Toggle the interface bar |
 | `Alt+c` | Open the configuration editor |
 | `R` | Rename current session |
@@ -48,6 +48,8 @@ keybindings.
 | `q` | Open the quit confirmation |
 | `Esc`, `Enter`, `Ctrl+c` | Cancel leader mode |
 | `Ctrl+Space` | Send a literal Ctrl+Space to the application |
+
+Press **Tab** in the session manager to switch between Sessions and Status.
 
 ## Persistent modes
 

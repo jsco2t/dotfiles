@@ -82,12 +82,12 @@ simplified_ui true
 // Plugins
 // ==================================================
 plugins {
-    sidebar location="zellij:bars" {
+    sidebar location="tessera:bars" {
         role "sidebar"
         auto_collapse_below "80"
         contextual_help true
     }
-    tab-bar location="zellij:bars" {
+    tab-bar location="tessera:bars" {
         role "tab-bar"
         hide_zellij true
         mode_indicator true

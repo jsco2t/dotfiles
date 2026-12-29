@@ -2,6 +2,8 @@
 // ==================================================
 theme "graphite-dark"
 default_layout "sidebar"
+default_pane_name "shell{n:02}"
+worktree_dir "~/Developer/sources/trees"
 hidden_bars_notification false
 window_title_hostname true
 
@@ -82,12 +84,12 @@ simplified_ui true
 // Plugins
 // ==================================================
 plugins {
-    sidebar location="zellij:bars" {
+    sidebar location="tessera:bars" {
         role "sidebar"
         auto_collapse_below "80"
         contextual_help true
     }
-    tab-bar location="zellij:bars" {
+    tab-bar location="tessera:bars" {
         role "tab-bar"
         hide_zellij true
         mode_indicator true

@@ -1,0 +1,35 @@
+layout {
+    cwd "/home/duser/Developer/sources/personal/notebook"
+
+    default_tab_template {
+        pane split_direction="vertical" {
+            pane size=22 borderless=true {
+                plugin location="sidebar"
+            }
+            children
+        }
+    }
+
+    tab name="notebook" focus=true {
+        pane name="yazi" command="yazi" focus=true
+    }
+
+    tab name="projects" cwd="/home/duser/Developer/sources/personal/projects" {
+        pane name="yazi" command="yazi" focus=true
+    }
+
+    tab name="sync" {
+        pane split_direction="horizontal" {
+            pane name="notebook sync" command="python3" size="50%" {
+                args "-u" "auto-sync.py"
+            }
+            pane name="projects sync" cwd="/home/duser/Developer/sources/personal/projects" command="python3" size="50%" {
+                args "-u" "auto-sync.py"
+            }
+        }
+    }
+
+    tab name="agent" {
+        pane name="agent shell" focus=true
+    }
+}
